@@ -558,23 +558,14 @@ footer{margin-top:22px}
         <div class="chat" aria-label="Ejemplo de pedido por WhatsApp">
           <p class="me">¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:
 
+🛒 <b>PEDIDO</b>
+<b>10 x Espada Minecraft</b>
+EO-001 | $5.000 c/u | $50.000
 ━━━━━━━━━━━━━━
-<b>🛒 DETALLE DEL PEDIDO</b>
-
-<b>1. Espada Minecraft</b>
-Código: EO-001
-Cantidad: 10 unidades
-Precio: $5.000 c/u
-Subtotal: $50.000
-
-━━━━━━━━━━━━━━
-<b>📋 RESUMEN</b>
-
-Total de unidades: 10
-Precio normal: $59.900
+💰 <b>TOTAL: $50.000</b> (10 unidades)
 Ahorro por mayor: $9.900
-💰 <b>TOTAL: $50.000</b>
-Envío: por coordinar</p>
+━━━━━━━━━━━━━━
+👤 Camila, Santiago</p>
           <p class="you">¡Hola! Sí tenemos stock. Te paso los datos para el pago y el envío.</p>
         </div>
         <p style="color:var(--mut);font-size:14px;margin-top:8px">Así llega tu pedido a nuestro asesor.</p>
@@ -985,25 +976,17 @@ function linea(k){
 function mensaje(){
   const ls = Object.keys(state.cart).map(linea).filter(Boolean);
   const { n, t, save: sv } = totals();
-  const titulo = x => ["", "━━━━━━━━━━━━━━", `*${x}*`, ""];
-  const L = ["¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:", ...titulo("🛒 DETALLE DEL PEDIDO")];
-  ls.forEach(({ p, talla, q, u }, i) => {
-    if (i) L.push("");
-    L.push(`*${i + 1}. ${p.nombre}*`);
-    if (ls.length > 12){ /* Pedido largo: ficha de dos líneas para que el link de WhatsApp no quede enorme */
-      L.push(`${p.cod}${talla ? ` | Talla ${talla}` : ""} | ${q} x ${clp(u)} = ${clp(u * q)}`);
-      return;
-    }
-    L.push(`Código: ${p.cod}`);
-    if (talla) L.push(`Talla: ${talla}`);
-    L.push(`Cantidad: ${q} ${q === 1 ? "unidad" : "unidades"}`, `Precio: ${clp(u)} c/u`, `Subtotal: ${clp(u * q)}`);
+  const raya = "━━━━━━━━━━━━━━";
+  const L = ["¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:", "", "🛒 *PEDIDO*"];
+  ls.forEach(({ p, talla, q, u }) => {
+    L.push(`*${q} x ${p.nombre}*`, [p.cod, talla && `Talla ${talla}`, q > 1 && `${clp(u)} c/u`, clp(u * q)].filter(Boolean).join(" | "));
   });
-  L.push(...titulo("📋 RESUMEN"), `Total de unidades: ${n}`);
-  if (sv) L.push(`Precio normal: ${clp(t + sv)}`, `Ahorro por mayor: ${clp(sv)}`);
-  L.push(`💰 *TOTAL: ${clp(t)}*`, "Envío: por coordinar");
-  const datos = [["Nombre", state.name], ["Comuna o ciudad", state.city], ["Comentario", state.note]].filter(([, v]) => v.trim());
-  if (datos.length) L.push(...titulo("👤 DATOS DEL CLIENTE"), ...datos.map(([k, v]) => `${k}: ${v.trim()}`));
-  L.push("", "━━━━━━━━━━━━━━", "Espero la confirmación de stock y los datos para el pago. ¡Gracias!");
+  L.push(raya, `💰 *TOTAL: ${clp(t)}* (${n} ${n === 1 ? "unidad" : "unidades"})`);
+  if (sv) L.push(`Ahorro por mayor: ${clp(sv)}`);
+  const quien = [state.name, state.city].map(v => v.trim()).filter(Boolean).join(", "), nota = state.note.trim();
+  if (quien || nota) L.push(raya);
+  if (quien) L.push(`👤 ${quien}`);
+  if (nota) L.push(`Comentario: ${nota}`);
   return L.join("\n");
 }
 const waLink = () => `https://api.whatsapp.com/send?phone=${state.ase}&text=${encodeURIComponent(mensaje())}`;
