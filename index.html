@@ -154,14 +154,6 @@ nav a:hover{background:var(--soft);color:var(--ink)}
 .gain .note2{color:#d6cdb8;font-size:14px;margin-top:6px}
 @media(max-width:600px){.bar3{grid-template-columns:minmax(0,1fr) auto}.bar3 .tr{grid-column:1/-1;grid-row:2}}
 
-/* Categorías */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:14px}
-.cat{position:relative;overflow:hidden;border:1px solid var(--line-d);border-radius:20px;min-height:160px;padding:18px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,rgba(40,36,44,.92),rgba(14,13,17,.95));transition:transform .25s,border-color .25s}
-.cat:hover{transform:translateY(-4px);border-color:var(--gold)}
-.cat::before{content:attr(data-l);position:absolute;right:12px;top:-4px;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:120px;line-height:1;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.28}
-.cat .ar{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;background:var(--goldgrad);color:var(--gold-ink);display:grid;place-items:center;font-size:18px;font-weight:800}
-.cat b{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;position:relative}
-.cat small{color:#d6cdb8;font-size:14px;position:relative}
 
 /* Catálogo */
 .shop,.faq{background:light-dark(rgba(252,249,241,.9),rgba(16,13,8,.88));backdrop-filter:blur(10px)}
@@ -368,11 +360,6 @@ body::before,body::after{display:none}
 .rs-f{grid-column:1/-1;font-size:13px;color:#bfb59c!important}
 @media(max-width:760px){.resell{grid-template-columns:minmax(0,1fr)}}
 .biz{margin-top:10px;font-size:15px;background:#e9f7ee;color:#1f5f38;border-radius:10px;padding:8px 12px}
-.cat{background:rgba(255,255,255,.9);color:var(--ink);border:1px solid var(--line);align-items:center;text-align:center;justify-content:center;gap:4px;min-height:170px}
-.cat::before{display:none}
-.cat:hover{border-color:var(--gold);box-shadow:0 12px 28px rgba(60,45,15,.15)}
-.cat .med{width:64px;height:64px;border-radius:50%;background:var(--goldgrad);color:var(--gold-ink);display:grid;place-items:center;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:28px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold);margin-bottom:8px}
-.cat small{color:var(--accent);font-weight:700}
 .steps article{background:rgba(255,255,255,.88);border-color:var(--line)}
 .steps p{color:var(--mut)}
 .steps h3{color:var(--ink)}
@@ -403,7 +390,6 @@ body::after{display:block;content:"";position:fixed;inset:0;z-index:-1;backgroun
 .dark>.in,.shop>.in,.faq>.in{width:min(1240px,calc(100% - 24px));background:rgba(255,253,247,.94);border:1px solid rgba(212,169,58,.6);border-radius:28px;padding:30px clamp(16px,3vw,36px);box-shadow:0 20px 50px rgba(20,14,4,.3);backdrop-filter:blur(6px)}
 .count,.sel label,.note,.dark .note2,.kick{text-shadow:none}
 .facts{background:rgba(255,253,247,.95)}
-.cat{background:#fff}
 .chip{background:#fff;border-color:#d9cba6}
 .search{border-color:#d9cba6}
 .item{border-color:#e6d9b8}
@@ -412,6 +398,41 @@ footer{margin-top:22px}
 .tallas{display:flex;flex-wrap:wrap;gap:8px}.tallas button{min-width:52px;height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}.tallas button[aria-pressed=true]{border-color:var(--gold);background:#fdf6e0}.tallas button:disabled{opacity:.4;cursor:not-allowed}.tnote{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .cu{font-size:13px;color:var(--mut);font-weight:700}.minq{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold-ink);background:#f8e7b0;border-radius:999px;padding:2px 9px;margin-top:4px}
 .item .ph img{object-fit:contain;background:#fff}
+
+/* ====== Categorías: un dios para cada una ====== */
+.dios{display:block;position:relative;border-radius:50%;flex:none}
+.dios::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff3c4,#b57a28,#6f4513,#eebf5e,#8a5a1c,#fff3c4,#a86f1f,#5f3a10,#eebf5e,#fff3c4);animation:d-gira 9s linear infinite}
+.dios::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 20px 3px var(--a);animation:d-aura 3s ease-in-out infinite;z-index:-1}
+.dm{position:absolute;inset:4%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.500px #2a1a06}
+.dm::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 12px 3px rgba(20,10,0,.65)}
+.dm img{width:100%;height:100%;object-fit:cover;animation:d-zoom 9s ease-in-out infinite alternate}
+.dm svg{position:absolute;inset:0;fill:none;stroke:#e6f8ff;stroke-width:1.800;stroke-linejoin:round;filter:drop-shadow(0 0 3px #4fc3ff) drop-shadow(0 0 6px #4fc3ff);animation:d-rayo 3.200s infinite}
+.olimpo .kick{justify-content:center;margin-bottom:2px}
+.olimpo h2{text-align:center;font-size:clamp(22px,3vw,32px)}
+.olimpo>.in{padding-top:22px;padding-bottom:20px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(4px,1.6vw,22px);margin-top:18px}
+.cat{flex:0 1 176px;border:0;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);border-radius:18px;line-height:1.25}
+.cat .dios{width:132px;height:132px;margin-bottom:10px;isolation:isolate;transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:d-flota 4.5s ease-in-out infinite}
+.cat:nth-child(2) .dios{animation-delay:-.9s}.cat:nth-child(3) .dios{animation-delay:-1.8s}.cat:nth-child(4) .dios{animation-delay:-2.700s}.cat:nth-child(5) .dios{animation-delay:-3.600s}
+.cat:hover .dios,.cat:focus-visible .dios{transform:scale(1.12)}
+.cat:active .dios{transform:scale(.95)}
+.cat b{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:16px}
+.cat .dn{color:var(--accent);font-weight:700;font-size:14px;margin-top:3px}
+.cat .dn i{font-style:normal}
+.cat .dc{color:var(--mut);font-size:13px;margin-top:2px}
+.cat:hover b{color:var(--accent)}
+@keyframes d-flota{50%{translate:0 -5px}}
+@keyframes d-gira{to{transform:rotate(360deg)}}
+@keyframes d-aura{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes d-zoom{to{transform:scale(1.120)}}
+@keyframes d-rayo{0%,70%,100%{opacity:0}72%{opacity:1}75%{opacity:.2}78%{opacity:1}84%{opacity:.1}87%{opacity:.8}92%{opacity:0}}
+.chip .dios{width:38px;height:38px;flex:none}
+.chip:has(.dios){display:inline-flex;align-items:center;gap:8px;padding-left:5px;height:46px}
+.chips{align-items:center}
+.chip .dios *,.chip .dios::before,.chip .dios::after{animation:none!important}
+.chip .dios::after,.chip .dm svg{display:none}
+@media(max-width:600px){.cat{flex-basis:30%}.cat .dios{width:104px;height:104px;margin-bottom:8px}.cat b{font-size:clamp(11.500px,3.500vw,14px)}.cat .dn i{display:none}}
+@media(prefers-reduced-motion:reduce){.dios,.dios *,.dios::before,.dios::after{animation:none!important}.dm svg{display:none}}
 </style>
 </head>
 <body>
@@ -468,13 +489,6 @@ footer{margin-top:22px}
   </div>
 </section>
 
-<section class="dark">
-  <div class="in pad">
-    <div class="head rv"><div><p class="kick">Lo que traemos</p><h2 class="disp">Explora por categoría</h2></div></div>
-    <div class="cats rv" id="cats"></div>
-  </div>
-</section>
-
 <main class="shop" id="catalogo">
   <div class="in pad">
     <p class="kick">Por mayor y al detalle</p>
@@ -512,6 +526,14 @@ footer{margin-top:22px}
     <p class="note">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
   </div>
 </main>
+
+<section class="dark olimpo" id="categorias" aria-labelledby="catsT">
+  <div class="in pad">
+    <p class="kick">Cada categoría tiene su dios</p>
+    <h2 class="disp" id="catsT">Explora por categoría</h2>
+    <div class="cats rv" id="cats"></div>
+  </div>
+</section>
 
 <!-- Proveedores: aparece sola cuando hay productos con col "Proveedores" -->
 <section class="shop" id="proveedores" hidden>
@@ -551,7 +573,7 @@ footer{margin-top:22px}
           <p class="me">¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:
 
 ━━━━━━━━━━━━━━
-<b>DETALLE DEL PEDIDO</b>
+<b>🛒 DETALLE DEL PEDIDO</b>
 
 <b>1. Espada Minecraft</b>
 Código: EO-001
@@ -560,12 +582,12 @@ Precio: $5.000 c/u
 Subtotal: $50.000
 
 ━━━━━━━━━━━━━━
-<b>RESUMEN</b>
+<b>📋 RESUMEN</b>
 
 Total de unidades: 10
 Precio normal: $59.900
 Ahorro por mayor: $9.900
-<b>TOTAL: $50.000</b>
+💰 <b>TOTAL: $50.000</b>
 Envío: por coordinar</p>
           <p class="you">¡Hola! Sí tenemos stock. Te paso los datos para el pago y el envío.</p>
         </div>
@@ -728,7 +750,7 @@ const PRODUCTOS = [
   {"id": "cargador-lightning-adaptador-cable", "cod": "EO-054", "nombre": "Cargador Lightning (adaptador + cable)", "col": "Tecnología", "feat": "Adaptador + cable|Venta desde 10 unidades", "precios": [[10, 1800], [50, 1700], [100, 1500]], "img": "fotos/eo-052.jpg", "n": 52},
   {"id": "cable-de-c-a-c", "cod": "EO-055", "nombre": "Cable de C a C", "col": "Tecnología", "feat": "Venta desde 10 unidades", "precios": [[10, 1000], [50, 800], [250, 700]], "img": "fotos/eo-054.jpg", "n": 54},
   {"id": "cable-4-en-1", "cod": "EO-056", "nombre": "Cable 4 en 1", "col": "Tecnología", "feat": "", "precios": [[1, 1500], [10, 1000]], "img": "fotos/eo-065.jpg", "n": 65},
-  {"id": "cable-tipo-c-240-w", "cod": "EO-057", "nombre": "Cable tipo C 240 W", "col": "Tecnología", "feat": "", "precios": [[1, 1500], [10, 1000]], "img": "fotos/eo-066.jpg", "n": 66},
+  {"id": "cable-tipo-c-240-w", "cod": "EO-057", "nombre": "Cable tipo C 20 W", "col": "Tecnología", "feat": "", "precios": [[1, 1500], [10, 1000]], "img": "fotos/eo-066.jpg", "n": 66},
   {"id": "power-bank-50-000-mah-solar", "cod": "EO-058", "nombre": "Power bank 50.000 mAh + solar", "col": "Tecnología", "feat": "Entradas C, Lightning, Micro y USB|Carga más de 4 aparatos a la vez|Duración aproximada de hasta 72 horas", "precios": [[1, 19990], [3, 17990], [5, 15990], [10, 14990]], "img": "fotos/eo-053.jpg", "n": 53},
   {"id": "parlante-k12", "cod": "EO-059", "nombre": "Parlante K12", "col": "Tecnología", "feat": "", "precios": [[1, 2500], [5, 2000], [10, 1850]], "img": "fotos/eo-009.jpg", "n": 9},
   {"id": "parlante-h2", "cod": "EO-060", "nombre": "Parlante H2", "col": "Tecnología", "feat": "", "precios": [[1, 2500], [5, 2000], [10, 1850]], "img": "fotos/eo-028.jpg", "n": 28},
@@ -848,6 +870,18 @@ const card = p => {
   return `<article class="item${p.agotado ? " out" : ""}"><button class="open" data-open="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}"><div class="ph">${foto(p)}${tag}</div><div class="tx"><span class="code">CÓDIGO ${esc(p.cod)}</span><h3>${esc(p.nombre)}</h3><div class="pr">${clp(p.precios[0][1])}${mn(p) > 1 ? '<small class="cu"> c/u</small>' : ""}</div>${mn(p) > 1 ? `<span class="minq">Mínimo ${mn(p)} u</span>` : ""}${t3 ? `<span class="my">Desde ${t3[0]}: <b>${clp(t3[1])}</b> c/u</span>` : `<span class="my">Precio único</span>`}${off > 0 ? `<span class="off">−${off}% por mayor</span>` : ""}</div></button>${p.agotado ? "" : `<button class="add" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} al pedido">+</button>`}</article>`;
 };
 
+/* ---------- Dioses de cada categoría (retratos originales en dioses/) ---------- */
+const DIOSES = {
+  "Tecnología": { dios:"Zeus", lema:"dios del rayo", img:"zeus", aura:"#4fc3ff" },
+  "Juguetes": { dios:"Artemisa", lema:"la cazadora", img:"artemisa", aura:"#b9d4ff" },
+  "Hogar y Navidad": { dios:"Hestia", lema:"guardiana del hogar", img:"hestia", aura:"#ff8a2a" },
+  "Accesorios y cuidado": { dios:"Afrodita", lema:"belleza guerrera", img:"afrodita", aura:"#ff6f91" },
+  "Promociones": { dios:"Hermes", lema:"dios del comercio", img:"hermes", aura:"#ffd34a" },
+  "Proveedores": { dios:"Poseidón", lema:"dios de los mares", img:"poseidon", aura:"#35d6c4" }
+};
+const RAYO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M78 2 66 22l9 5-16 20 7 5-13 17M75 27l12 8-3 13M14 8l9 17-7 8 10 18-5 9"/></svg>';
+const medalla = c => { const g = DIOSES[c]; return g ? `<span class="dios" style="--a:${g.aura}"><span class="dm"><img src="dioses/${g.img}.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">${g.img === "zeus" ? RAYO : ""}</span></span>` : ""; };
+
 /* ---------- Portada ---------- */
 $("#tick").innerHTML = [...AVISOS, ...AVISOS].map(a => `<span>${esc(a)}</span>`).join("");
 
@@ -857,7 +891,8 @@ const hayProv = PRODUCTOS.some(p => p.col === PROV && !p.oculto);
 const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])].filter(c => c !== PROV);
 $("#cats").innerHTML = [...CATS, ...(hayProv ? [PROV] : [])].map(c => {
   const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
-  return `<button class="cat" data-cat="${esc(c)}"><span class="med">${esc(c[0])}</span><b>${esc(c)}</b><small>${n} ${n === 1 ? "producto" : "productos"} · ver →</small></button>`;
+  const g = DIOSES[c];
+  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b>${g ? `<span class="dn">${g.dios}<i>, ${g.lema}</i></span>` : ""}<span class="dc">${n} ${n === 1 ? "producto" : "productos"}</span></button>`;
 }).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
@@ -881,7 +916,7 @@ const reventa = p => p.reventa || Math.round(p.precios[p.precios.length - 1][1] 
 /* ---------- Catálogo ---------- */
 const COLS = ["Todos", ...CATS];
 function chips(){
-  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${esc(c)}</button>`).join("");
+  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${c === "Todos" ? "" : medalla(c)}${esc(c)}</button>`).join("");
 }
 function grid(){
   const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -984,7 +1019,7 @@ function mensaje(){
   const ls = Object.keys(state.cart).map(linea).filter(Boolean);
   const { n, t, save: sv } = totals();
   const titulo = x => ["", "━━━━━━━━━━━━━━", `*${x}*`, ""];
-  const L = ["¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:", ...titulo("DETALLE DEL PEDIDO")];
+  const L = ["¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:", ...titulo("🛒 DETALLE DEL PEDIDO")];
   ls.forEach(({ p, talla, q, u }, i) => {
     if (i) L.push("");
     L.push(`*${i + 1}. ${p.nombre}*`);
@@ -996,15 +1031,15 @@ function mensaje(){
     if (talla) L.push(`Talla: ${talla}`);
     L.push(`Cantidad: ${q} ${q === 1 ? "unidad" : "unidades"}`, `Precio: ${clp(u)} c/u`, `Subtotal: ${clp(u * q)}`);
   });
-  L.push(...titulo("RESUMEN"), `Total de unidades: ${n}`);
+  L.push(...titulo("📋 RESUMEN"), `Total de unidades: ${n}`);
   if (sv) L.push(`Precio normal: ${clp(t + sv)}`, `Ahorro por mayor: ${clp(sv)}`);
-  L.push(`*TOTAL: ${clp(t)}*`, "Envío: por coordinar");
+  L.push(`💰 *TOTAL: ${clp(t)}*`, "Envío: por coordinar");
   const datos = [["Nombre", state.name], ["Comuna o ciudad", state.city], ["Comentario", state.note]].filter(([, v]) => v.trim());
-  if (datos.length) L.push(...titulo("DATOS DEL CLIENTE"), ...datos.map(([k, v]) => `${k}: ${v.trim()}`));
+  if (datos.length) L.push(...titulo("👤 DATOS DEL CLIENTE"), ...datos.map(([k, v]) => `${k}: ${v.trim()}`));
   L.push("", "━━━━━━━━━━━━━━", "Espero la confirmación de stock y los datos para el pago. ¡Gracias!");
   return L.join("\n");
 }
-const waLink = () => `https://wa.me/${state.ase}?text=${encodeURIComponent(mensaje())}`;
+const waLink = () => `https://api.whatsapp.com/send?phone=${state.ase}&text=${encodeURIComponent(mensaje())}`;
 function setQ(id, q){
   q = Math.max(0, Math.min(9999, q | 0));
   const pr = byId[partes(id).id], m = !pr ? 1 : partes(id).talla === SURT ? pr.surtido : mn(pr);
@@ -1038,7 +1073,8 @@ const onProducts = e => {
 $("#grid").addEventListener("click", onProducts);
 $("#provGrid").addEventListener("click", onProducts);
 const railStep = d => { const r = $("#rail"); r.scrollBy({ left: d * Math.max(240, r.clientWidth * .8), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; if (b.dataset.cat === PROV) return $("#proveedores").scrollIntoView(); state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView(); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; if (b.dataset.cat === PROV) return $("#proveedores").scrollIntoView(); state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView({ behavior:"instant" });
+  const r = $("#chips"), on = r.querySelector("[aria-pressed=true]"); r.scrollLeft = on.offsetLeft - r.offsetLeft - 16; });
 $("#q").addEventListener("input", e => { state.q = e.target.value; grid(); });
 $("#fPrice").addEventListener("change", e => { state.price = e.target.value; grid(); });
 $("#fSort").addEventListener("change", e => { state.sort = e.target.value; grid(); });
