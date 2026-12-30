@@ -561,22 +561,22 @@ footer{margin-top:22px}
           <p class="me">¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:
 
 ━━━━━━━━━━━━━━
-<b>DETALLE DEL PEDIDO</b>
+<b>🛒 DETALLE DEL PEDIDO</b>
 
 <b>1. Espada Minecraft</b>
-Código: EO-001
-Cantidad: 10 unidades
-Precio: $5.000 c/u
-Subtotal: $50.000
+🔖 Código: EO-001
+📦 Cantidad: 10 unidades
+💲 Precio: $5.000 c/u
+🧾 Subtotal: $50.000
 
 ━━━━━━━━━━━━━━
-<b>RESUMEN</b>
+<b>📋 RESUMEN</b>
 
-Total de unidades: 10
-Precio normal: $59.900
-Ahorro por mayor: $9.900
-<b>TOTAL: $50.000</b>
-Envío: por coordinar</p>
+📦 Total de unidades: 10
+💲 Precio normal: $59.900
+🎉 Ahorro por mayor: $9.900
+💰 <b>TOTAL: $50.000</b>
+🚚 Envío: por coordinar</p>
           <p class="you">¡Hola! Sí tenemos stock. Te paso los datos para el pago y el envío.</p>
         </div>
         <p style="color:var(--mut);font-size:14px;margin-top:8px">Así llega tu pedido a nuestro asesor.</p>
@@ -977,7 +977,7 @@ function mensaje(){
   const ls = Object.keys(state.cart).map(linea).filter(Boolean);
   const { n, t, save: sv } = totals();
   const titulo = x => ["", "━━━━━━━━━━━━━━", `*${x}*`, ""];
-  const L = ["¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:", ...titulo("DETALLE DEL PEDIDO")];
+  const L = ["¡Hola! Quiero hacer este pedido del catálogo de El Olimpo:", ...titulo("🛒 DETALLE DEL PEDIDO")];
   ls.forEach(({ p, talla, q, u }, i) => {
     if (i) L.push("");
     L.push(`*${i + 1}. ${p.nombre}*`);
@@ -985,19 +985,19 @@ function mensaje(){
       L.push(`${p.cod}${talla ? ` | Talla ${talla}` : ""} | ${q} x ${clp(u)} = ${clp(u * q)}`);
       return;
     }
-    L.push(`Código: ${p.cod}`);
-    if (talla) L.push(`Talla: ${talla}`);
-    L.push(`Cantidad: ${q} ${q === 1 ? "unidad" : "unidades"}`, `Precio: ${clp(u)} c/u`, `Subtotal: ${clp(u * q)}`);
+    L.push(`🔖 Código: ${p.cod}`);
+    if (talla) L.push(`📏 Talla: ${talla}`);
+    L.push(`📦 Cantidad: ${q} ${q === 1 ? "unidad" : "unidades"}`, `💲 Precio: ${clp(u)} c/u`, `🧾 Subtotal: ${clp(u * q)}`);
   });
-  L.push(...titulo("RESUMEN"), `Total de unidades: ${n}`);
-  if (sv) L.push(`Precio normal: ${clp(t + sv)}`, `Ahorro por mayor: ${clp(sv)}`);
-  L.push(`*TOTAL: ${clp(t)}*`, "Envío: por coordinar");
-  const datos = [["Nombre", state.name], ["Comuna o ciudad", state.city], ["Comentario", state.note]].filter(([, v]) => v.trim());
-  if (datos.length) L.push(...titulo("DATOS DEL CLIENTE"), ...datos.map(([k, v]) => `${k}: ${v.trim()}`));
-  L.push("", "━━━━━━━━━━━━━━", "Espero la confirmación de stock y los datos para el pago. ¡Gracias!");
+  L.push(...titulo("📋 RESUMEN"), `📦 Total de unidades: ${n}`);
+  if (sv) L.push(`💲 Precio normal: ${clp(t + sv)}`, `🎉 Ahorro por mayor: ${clp(sv)}`);
+  L.push(`💰 *TOTAL: ${clp(t)}*`, "🚚 Envío: por coordinar");
+  const datos = [["🙋 Nombre", state.name], ["📍 Comuna o ciudad", state.city], ["💬 Comentario", state.note]].filter(([, v]) => v.trim());
+  if (datos.length) L.push(...titulo("👤 DATOS DEL CLIENTE"), ...datos.map(([k, v]) => `${k}: ${v.trim()}`));
+  L.push("", "━━━━━━━━━━━━━━", "✅ Espero la confirmación de stock y los datos para el pago. ¡Gracias!");
   return L.join("\n");
 }
-const waLink = () => `https://wa.me/${state.ase}?text=${encodeURIComponent(mensaje())}`;
+const waLink = () => `https://api.whatsapp.com/send?phone=${state.ase}&text=${encodeURIComponent(mensaje())}`;
 function setQ(id, q){
   q = Math.max(0, Math.min(9999, q | 0));
   const m = byId[id] ? mn(byId[id]) : 1;
