@@ -424,7 +424,7 @@ footer{margin-top:22px}
       <span><small>IMPORTADORA</small><b>El Olimpo</b></span>
     </a>
     <nav aria-label="Secciones">
-      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#ganancias">Gana revendiendo</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a>
+      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#proveedores" id="navProv" hidden>Proveedores</a><a href="#ganancias">Gana revendiendo</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a>
     </nav>
     <button class="pill" id="cartBtn" aria-label="Ver mi pedido">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
@@ -511,6 +511,17 @@ footer{margin-top:22px}
     <p class="note">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
   </div>
 </main>
+
+<!-- Proveedores: aparece sola cuando hay productos con col "Proveedores" -->
+<section class="shop" id="proveedores" hidden>
+  <div class="in pad">
+    <p class="kick">Selección especial</p>
+    <h2 class="disp">Proveedores</h2>
+    <div class="tools"><p class="count" id="provCount"></p></div>
+    <div class="grid" id="provGrid"></div>
+    <p class="note">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
+  </div>
+</section>
 
 <section class="dark gain" id="ganancias">
   <div class="in pad">
@@ -639,6 +650,7 @@ footer{margin-top:22px}
    Campos: id · codigo · nombre · col (categoría) · feat (características separadas por |)
            · precios [[desde, precio]] · foto (ilustración) o img (foto real) · ejemplo · nuevo · liq
    Para una foto real: img:"fotos/espada.jpg"
+   Sección Proveedores: usar col "Proveedores" y código PV-001, PV-002...
    =========================================================== */
 const PRODUCTOS = [
   {"id": "alcancia-musical", "cod": "EO-110", "nombre": "Alcancía musical", "col": "Juguetes", "feat": "Caja fuerte de ahorro con clave numérica y huella|Con música|Diseño de gatito con orejas|Colores: café, café claro, blanco, beige y rosa", "precios": [[1, 7000], [3, 6500], [5, 6000]], "img": "fotos/eo-200.jpg", "n": 200, "nuevo": true},
@@ -816,8 +828,10 @@ const card = p => {
 $("#tick").innerHTML = [...AVISOS, ...AVISOS].map(a => `<span>${esc(a)}</span>`).join("");
 
 const ORDEN_CATS = ["Tecnología","Juguetes","Hogar y Navidad","Accesorios y cuidado","Promociones"];
-const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])];
-$("#cats").innerHTML = CATS.map(c => {
+const PROV = "Proveedores";
+const hayProv = PRODUCTOS.some(p => p.col === PROV && !p.oculto);
+const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])].filter(c => c !== PROV);
+$("#cats").innerHTML = [...CATS, ...(hayProv ? [PROV] : [])].map(c => {
   const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
   return `<button class="cat" data-cat="${esc(c)}"><span class="med">${esc(c[0])}</span><b>${esc(c)}</b><small>${n} ${n === 1 ? "producto" : "productos"} · ver →</small></button>`;
 }).join("");
@@ -849,7 +863,7 @@ function grid(){
   const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const q = sinTilde(state.q.trim());
   const [lo, hi] = (state.price || "-").split("-").map(Number);
-  let list = PRODUCTOS.filter(p => !p.oculto && (state.col === "Todos" || p.col === state.col)
+  let list = PRODUCTOS.filter(p => !p.oculto && (state.col === "Todos" ? p.col !== PROV || q : p.col === state.col)
     && (!q || sinTilde(p.nombre + " " + p.feat + " " + p.col + " " + p.cod).includes(q))
     && (!state.price || (p.precios[0][1] >= (lo || 0) && (!hi || p.precios[0][1] <= hi))));
   if (state.sort === "new") list = [...list].sort((a, b) => (b.n || 0) - (a.n || 0));
@@ -859,6 +873,14 @@ function grid(){
   list = [...list.filter(p => !p.agotado), ...list.filter(p => p.agotado)];
   $("#count").innerHTML = `<b>${list.length}</b> ${list.length === 1 ? "producto" : "productos"}`;
   $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No encontramos productos con esa búsqueda.</p>`;
+}
+
+/* ---------- Proveedores ---------- */
+function provs(){
+  const vis = PRODUCTOS.filter(p => p.col === PROV && !p.oculto).sort((a, b) => (!!a.agotado - !!b.agotado) || (b.n || 0) - (a.n || 0));
+  $("#proveedores").hidden = $("#navProv").hidden = !vis.length;
+  $("#provCount").innerHTML = `<b>${vis.length}</b> ${vis.length === 1 ? "producto" : "productos"}`;
+  $("#provGrid").innerHTML = vis.map(card).join("");
 }
 
 /* ---------- Ficha ---------- */
@@ -959,8 +981,9 @@ const onProducts = e => {
   else if (o) openP(o.dataset.open);
 };
 $("#grid").addEventListener("click", onProducts);
+$("#provGrid").addEventListener("click", onProducts);
 const railStep = d => { const r = $("#rail"); r.scrollBy({ left: d * Math.max(240, r.clientWidth * .8), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView(); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; if (b.dataset.cat === PROV) return $("#proveedores").scrollIntoView(); state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView(); });
 $("#q").addEventListener("input", e => { state.q = e.target.value; grid(); });
 $("#fPrice").addEventListener("change", e => { state.price = e.target.value; grid(); });
 $("#fSort").addEventListener("change", e => { state.sort = e.target.value; grid(); });
@@ -1001,7 +1024,7 @@ document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classLis
 const start = d => {
   if (d && d.cart) state = { ...state, ...d };
   $("#q").value = state.q; $("#fPrice").value = state.price; $("#fSort").value = state.sort;
-  chips(); grid(); paintCount(); route();
+  chips(); grid(); provs(); paintCount(); route();
 };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
 }
