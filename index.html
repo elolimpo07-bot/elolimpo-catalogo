@@ -409,6 +409,7 @@ body::after{display:block;content:"";position:fixed;inset:0;z-index:-1;backgroun
 .item{border-color:#e6d9b8}
 main.shop{padding-bottom:22px}
 footer{margin-top:22px}
+.tallas{display:flex;flex-wrap:wrap;gap:8px}.tallas button{min-width:52px;height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}.tallas button[aria-pressed=true]{border-color:var(--gold);background:#fdf6e0}.tallas button:disabled{opacity:.4;cursor:not-allowed}.tnote{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .cu{font-size:13px;color:var(--mut);font-weight:700}.minq{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold-ink);background:#f8e7b0;border-radius:999px;padding:2px 9px;margin-top:4px}
 .item .ph img{object-fit:contain;background:#fff}
 </style>
@@ -623,6 +624,7 @@ Envío: por coordinar</p>
       <div class="price" id="pPrice"></div>
       <div class="sec"><h4>✨ Características</h4><ul id="pFeat"></ul></div>
       <div class="sec"><h4>💰 Escala de precios</h4><div class="scale" id="pScale"></div><div class="hint" id="pHint" hidden></div><div class="biz" id="pBiz"></div></div>
+      <div class="sec" id="pTallas" hidden><h4>Elige tu talla</h4><div class="tallas" id="pTallaBtns" role="group" aria-label="Talla"></div><p class="tnote" id="pTallaNota"></p></div>
       <div class="buy">
         <div class="qty"><button id="pMinus" aria-label="Menos">−</button><input id="pQty" type="number" inputmode="numeric" min="1" value="1" aria-label="Cantidad"><button id="pPlus" aria-label="Más">+</button></div>
         <button class="cta" id="pAdd">Agregar</button>
@@ -665,6 +667,7 @@ Envío: por coordinar</p>
    Campos: id · codigo · nombre · col (categoría) · feat (características separadas por |)
            · precios [[desde, precio]] · foto (ilustración) o img (foto real) · ejemplo · nuevo · liq
    Para una foto real: img:"fotos/espada.jpg"
+   Tallas: tallas:["S","M","L","XL"] y, si desde cierta cantidad van surtidas, surtido:10
    Sección Proveedores: usar col "Proveedores" y código PV-001, PV-002...
    =========================================================== */
 const PRODUCTOS = [
@@ -794,6 +797,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const byId = Object.fromEntries(PRODUCTOS.map(p => [p.id, p]));
 const unit = (p, q) => { let u = p.precios[0][1]; for (const [m, v] of p.precios) if (q >= m) u = v; return u; };
 const mn = p => p.precios[0][0];
+const SURT = "Surtida";
+const partes = k => { const [id, talla = ""] = k.split("::"); return { id, talla }; };
+/* Escala que corresponde: con talla a elección no se aplican los precios que son solo para tallas surtidas */
+const escala = (p, talla) => p.surtido && talla !== SURT ? { ...p, precios: p.precios.filter(([m]) => m < p.surtido) } : p;
+/* Unidades del mismo producto en el pedido: las tallas elegidas se suman para el precio por mayor */
+const unidades = (p, talla) => Object.entries(state.cart).reduce((n, [k, q]) => { const x = partes(k); return n + (x.id === p.id && (!p.surtido || (x.talla === SURT) === (talla === SURT)) ? q : 0); }, 0);
 const tierIdx = (p, q) => { let i = 0; p.precios.forEach(([m], k) => { if (q >= m) i = k; }); return i; };
 
 /* ---------- Ilustraciones de muestra ---------- */
@@ -828,7 +837,7 @@ const foto = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nombre)}" loadi
 /* ---------- Estado ---------- */
 let state = { cart:{}, col:"Todos", q:"", price:"", sort:"new", name:"", city:"", note:"", ase:"56961184115" };
 try { const s = JSON.parse(localStorage.getItem("eo-cart") || "null"); if (s) state = { ...state, ...s, q:"", col:"Todos", price:"", sort:"new" }; } catch (e) {}
-let cur = null;
+let cur = null, curT = "", curKey = "";
 const save = () => { try { localStorage.setItem("eo-cart", JSON.stringify(state)); } catch (e) {} };
 window.claude?.hot?.snapshot?.(() => state);
 
@@ -901,11 +910,12 @@ function provs(){
 /* ---------- Ficha ---------- */
 function openP(id){
   const p = byId[id]; if (!p) return;
-  cur = p;
+  cur = p; curT = ""; curKey = p.tallas ? "" : id;
   $("#pPic").innerHTML = foto(p);
   $("#pCode").textContent = "CÓDIGO " + p.cod;
   $("#pName").textContent = p.nombre;
   $("#pFeat").innerHTML = p.feat ? p.feat.split("|").map(f => `<li>${esc(f)}</li>`).join("") : ""; $("#pFeat").parentElement.hidden = !p.feat;
+  $("#pTallas").hidden = !p.tallas;
   $("#pQty").value = Math.max(mn(p), state.cart[id] || mn(p)); $("#pQty").min = mn(p);
   $("#pAdd").dataset.mode = state.cart[id] ? "upd" : "add";
   paintP();
@@ -913,23 +923,31 @@ function openP(id){
   if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
 }
 function paintP(){
-  const p = cur, q = Math.max(mn(p), parseInt($("#pQty").value) || 1), i = tierIdx(p, q), u = unit(p, q);
+  const p = cur, q = Math.max(mn(p), parseInt($("#pQty").value) || 1), surt = !!p.surtido && q >= p.surtido;
+  if (p.tallas){
+    if (surt) curT = SURT; else if (curT === SURT) curT = "";
+    curKey = curT ? p.id + "::" + curT : "";
+    $("#pTallaBtns").innerHTML = p.tallas.map(t => `<button type="button" data-talla="${esc(t)}" aria-pressed="${curT === t}"${surt || p.agotado ? " disabled" : ""}>${esc(t)}</button>`).join("");
+    $("#pTallaNota").textContent = surt ? `Desde ${p.surtido} unidades las tallas van surtidas (${p.tallas[0]} a ${p.tallas[p.tallas.length - 1]}).` : p.surtido ? `Puedes escoger la talla hasta ${p.surtido - 1} unidades. Desde ${p.surtido} van surtidas.` : "Para llevar varias tallas, agrega cada una al pedido. Todas suman para el precio por mayor.";
+  }
+  /* Lo que ya hay en el pedido en otras tallas también suma para el precio */
+  const otras = p.tallas ? unidades(p, curT) - (state.cart[curKey] || 0) : 0, i = tierIdx(escala(p, curT), q + otras), u = unit(escala(p, curT), q + otras);
   $("#pPrice").textContent = clp(u) + (i || mn(p) > 1 ? " c/u" : "");
   $("#pScale").innerHTML = p.precios.map(([m, v], k) => `<div class="step${k === i ? " on" : ""}"><div>${k || m > 1 ? "Desde " + m + " unidades" : (p.precios.length > 1 ? "Al detalle" : "Precio único")}<small>${k ? "Ahorras " + clp(p.precios[0][1] - v) + " por unidad" : m > 1 ? "Compra mínima" : (p.precios.length > 1 ? "Desde 1 unidad" : "")}</small></div><b>${clp(v)}${k || m > 1 ? " c/u" : ""}</b></div>`).join("");
-  const nx = p.precios[i + 1], h = $("#pHint");
+  const nx = p.precios[i + 1], h = $("#pHint"), faltan = nx ? (p.surtido === nx[0] ? nx[0] - q : nx[0] - q - otras) : 0;
   h.hidden = p.precios.length < 2;
-  h.textContent = nx ? `⚡ Lleva ${nx[0] - q} más y pagas ${clp(nx[1])} c/u` : "⚡ Tienes el mejor precio por mayor";
+  h.textContent = nx ? `⚡ Lleva ${faltan} más y pagas ${clp(nx[1])} c/u` : "⚡ Tienes el mejor precio por mayor";
   const top = p.precios[p.precios.length - 1], rv = reventa(p);
   $("#pBiz").hidden = p.precios.length < 2;
   $("#pBiz").innerHTML = `<b>Para revender:</b> compra a ${clp(top[1])} por mayor y revende a ${clp(rv)} sugerido. Ganas ${clp(rv - top[1])} por unidad.`;
-  $("#pAdd").textContent = p.agotado ? "Agotado por ahora" : ($("#pAdd").dataset.mode === "upd" ? "Actualizar · " : "Agregar · ") + clp(u * q);
-  $("#pAdd").disabled = !!p.agotado; $("#pMinus").disabled = $("#pPlus").disabled = $("#pQty").disabled = !!p.agotado;
+  $("#pAdd").textContent = p.agotado ? "Agotado por ahora" : p.tallas && !curT ? "Elige tu talla" : ((p.tallas ? state.cart[curKey] : $("#pAdd").dataset.mode === "upd") ? "Actualizar · " : "Agregar · ") + clp(u * q);
+  $("#pAdd").disabled = !!p.agotado || (!!p.tallas && !curT); $("#pMinus").disabled = $("#pPlus").disabled = $("#pQty").disabled = !!p.agotado;
 }
 
 /* ---------- Pedido ---------- */
 function totals(){
   let n = 0, t = 0, full = 0;
-  for (const [id, q] of Object.entries(state.cart)){ const p = byId[id]; if (!p || q < 1 || p.agotado || p.oculto) continue; n += q; t += unit(p, q) * q; full += p.precios[0][1] * q; }
+  for (const { p, q, u } of Object.keys(state.cart).map(linea).filter(Boolean)){ n += q; t += u * q; full += p.precios[0][1] * q; }
   return { n, t, save: full - t };
 }
 function paintCount(){
@@ -942,11 +960,11 @@ function paintCount(){
   const sv0 = totals().save; $("#dockT").textContent = clp(t) + (sv0 && !angosto ? ` · ahorras ${clp(sv0)}` : "");
 }
 function paintCart(){
-  const ids = Object.keys(state.cart).filter(id => byId[id] && !byId[id].agotado && !byId[id].oculto && state.cart[id] > 0);
+  const ids = Object.keys(state.cart).filter(linea);
   $("#cLines").innerHTML = ids.length ? ids.map(id => {
-    const p = byId[id], q = state.cart[id], u = unit(p, q), i = tierIdx(p, q), nx = p.precios[i + 1];
-    const pct = nx ? Math.round(q / nx[0] * 100) : 100;
-    return `<div class="line"><div class="mini">${foto(p)}</div><div><h5>${esc(p.nombre)}</h5><div class="u">${clp(u)} c/u${i ? " · <b>precio por mayor</b>" : ""}</div><div class="prog"><span style="width:${pct}%"></span></div><div class="pmsg">${nx ? `Agrega ${nx[0] - q} más y pagas ${clp(nx[1])} c/u ` : "⚡ ¡Tienes el mejor precio mayorista!"}</div><div class="row"><div class="qty"><button data-dec="${esc(id)}" aria-label="Menos">−</button><input data-q="${esc(id)}" type="number" inputmode="numeric" min="0" value="${q}" aria-label="Cantidad de ${esc(p.nombre)}"><button data-inc="${esc(id)}" aria-label="Más">+</button></div><span class="t">${clp(u * q)}</span></div><button class="rm" data-rm="${esc(id)}">Quitar</button></div></div>`;
+    const { p, talla, q, u, e, tot } = linea(id), i = tierIdx(e, tot), nx = e.precios[i + 1];
+    const pct = nx ? Math.round(tot / nx[0] * 100) : 100;
+    return `<div class="line"><div class="mini">${foto(p)}</div><div><h5>${esc(p.nombre)}</h5>${talla ? `<div class="u">Talla: <b>${esc(talla)}</b></div>` : ""}<div class="u">${clp(u)} c/u${i ? " · <b>precio por mayor</b>" : ""}</div><div class="prog"><span style="width:${pct}%"></span></div><div class="pmsg">${nx ? `Agrega ${nx[0] - tot} más y pagas ${clp(nx[1])} c/u ` : "⚡ ¡Tienes el mejor precio mayorista!"}</div><div class="row"><div class="qty"><button data-dec="${esc(id)}" aria-label="Menos">−</button><input data-q="${esc(id)}" type="number" inputmode="numeric" min="0" value="${q}" aria-label="Cantidad de ${esc(p.nombre)}"><button data-inc="${esc(id)}" aria-label="Más">+</button></div><span class="t">${clp(u * q)}</span></div><button class="rm" data-rm="${esc(id)}">Quitar</button></div></div>`;
   }).join("") : `<p class="empty">Tu pedido está vacío.<br>Agrega productos desde el catálogo.</p>`;
   const { n, t, save: sv } = totals();
   $("#cSum").innerHTML = n ? `<div><span>${n} ${n === 1 ? "unidad" : "unidades"}</span><span>${clp(t + sv)}</span></div>${sv ? `<div class="save"><span>⚡ Estás ahorrando por mayor</span><span>−${clp(sv)}</span></div>` : `<div class="tip">Lleva 3 o más de un mismo producto y el precio baja solo.</div>`}<div class="tot"><span>Total</span><span>${clp(t)}</span></div>` : "";
@@ -956,8 +974,10 @@ function paintCart(){
 }
 /* Clave del carrito: "id" o "id::Talla". Devuelve null si el producto ya no se puede pedir. */
 function linea(k){
-  const [id, talla = ""] = k.split("::"), p = byId[id], q = state.cart[k];
-  return p && !p.agotado && !p.oculto && q > 0 ? { p, talla, q, u: unit(p, q) } : null;
+  const { id, talla } = partes(k), p = byId[id], q = state.cart[k];
+  if (!p || p.agotado || p.oculto || !(q > 0) || !!p.tallas !== !!talla) return null;
+  const e = escala(p, talla), tot = unidades(p, talla);
+  return { p, talla, q, u: unit(e, tot), e, tot };
 }
 /* Mensaje del pedido. La primera frase no se cambia: con ella se reconocen los pedidos del catálogo. */
 function mensaje(){
@@ -987,7 +1007,7 @@ function mensaje(){
 const waLink = () => `https://wa.me/${state.ase}?text=${encodeURIComponent(mensaje())}`;
 function setQ(id, q){
   q = Math.max(0, Math.min(9999, q | 0));
-  const m = byId[id] ? mn(byId[id]) : 1;
+  const pr = byId[partes(id).id], m = !pr ? 1 : partes(id).talla === SURT ? pr.surtido : mn(pr);
   if (q > 0 && q < m) q = (state.cart[id] || 0) > q ? 0 : m;
   if (q) state.cart[id] = q; else delete state.cart[id];
   save(); paintCount();
@@ -1009,7 +1029,8 @@ function toast(m){ const el = $("#toast"); el.textContent = m; el.hidden = false
 /* ---------- Eventos ---------- */
 const onProducts = e => {
   const a = e.target.closest("[data-add]"), o = e.target.closest("[data-open]");
-  if (a){ const id = a.dataset.add, p = byId[id], before = tierIdx(p, state.cart[id] || 0); setQ(id, (state.cart[id] || 0) + 1);
+  if (a && byId[a.dataset.add].tallas) openP(a.dataset.add);
+  else if (a){ const id = a.dataset.add, p = byId[id], before = tierIdx(p, state.cart[id] || 0); setQ(id, (state.cart[id] || 0) + 1);
     const q = state.cart[id], now = tierIdx(p, q), nx = p.precios[now + 1];
     toast(now > before ? `⚡ ¡Desbloqueaste ${clp(unit(p, q))} c/u!` : nx ? `Agregado (${q}). Con ${nx[0]} pagas ${clp(nx[1])} c/u` : `Agregado (${q}) a precio mayorista`); }
   else if (o) openP(o.dataset.open);
@@ -1025,7 +1046,8 @@ $("#chips").addEventListener("click", e => { const b = e.target.closest("[data-c
 $("#pQty").addEventListener("input", paintP);
 $("#pMinus").addEventListener("click", () => { $("#pQty").value = Math.max(mn(cur), (parseInt($("#pQty").value) || 1) - 1); paintP(); });
 $("#pPlus").addEventListener("click", () => { $("#pQty").value = Math.min(999, (parseInt($("#pQty").value) || 0) + 1); paintP(); });
-$("#pAdd").addEventListener("click", () => { const q = Math.max(1, parseInt($("#pQty").value) || 1); setQ(cur.id, q); hide("#pv"); toast(`${cur.nombre}: ${state.cart[cur.id] || 0} en tu pedido`); });
+$("#pAdd").addEventListener("click", () => { const q = Math.max(1, parseInt($("#pQty").value) || 1); if (!curKey) return; setQ(curKey, q); hide("#pv"); toast(`${cur.nombre}${curT ? " talla " + curT : ""}: ${state.cart[curKey] || 0} en tu pedido`); });
+$("#pTallaBtns").addEventListener("click", e => { const b = e.target.closest("[data-talla]"); if (!b) return; curT = b.dataset.talla; paintP(); });
 $("#pShare").addEventListener("click", async () => {
   const url = location.href.split("#")[0] + "#" + cur.id;
   try { await navigator.clipboard.writeText(url); toast("Link copiado"); } catch (e) { toast("No se pudo copiar el link"); }
