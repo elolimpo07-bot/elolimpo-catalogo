@@ -154,14 +154,6 @@ nav a:hover{background:var(--soft);color:var(--ink)}
 .gain .note2{color:#d6cdb8;font-size:14px;margin-top:6px}
 @media(max-width:600px){.bar3{grid-template-columns:minmax(0,1fr) auto}.bar3 .tr{grid-column:1/-1;grid-row:2}}
 
-/* Categorías */
-.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:14px}
-.cat{position:relative;overflow:hidden;border:1px solid var(--line-d);border-radius:20px;min-height:160px;padding:18px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,rgba(40,36,44,.92),rgba(14,13,17,.95));transition:transform .25s,border-color .25s}
-.cat:hover{transform:translateY(-4px);border-color:var(--gold)}
-.cat::before{content:attr(data-l);position:absolute;right:12px;top:-4px;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:120px;line-height:1;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.28}
-.cat .ar{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;background:var(--goldgrad);color:var(--gold-ink);display:grid;place-items:center;font-size:18px;font-weight:800}
-.cat b{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:clamp(20px,2.4vw,26px);line-height:1.15;position:relative}
-.cat small{color:#d6cdb8;font-size:14px;position:relative}
 
 /* Catálogo */
 .shop,.faq{background:light-dark(rgba(252,249,241,.9),rgba(16,13,8,.88));backdrop-filter:blur(10px)}
@@ -368,11 +360,6 @@ body::before,body::after{display:none}
 .rs-f{grid-column:1/-1;font-size:13px;color:#bfb59c!important}
 @media(max-width:760px){.resell{grid-template-columns:minmax(0,1fr)}}
 .biz{margin-top:10px;font-size:15px;background:#e9f7ee;color:#1f5f38;border-radius:10px;padding:8px 12px}
-.cat{background:rgba(255,255,255,.9);color:var(--ink);border:1px solid var(--line);align-items:center;text-align:center;justify-content:center;gap:4px;min-height:170px}
-.cat::before{display:none}
-.cat:hover{border-color:var(--gold);box-shadow:0 12px 28px rgba(60,45,15,.15)}
-.cat .med{width:64px;height:64px;border-radius:50%;background:var(--goldgrad);color:var(--gold-ink);display:grid;place-items:center;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:28px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold);margin-bottom:8px}
-.cat small{color:var(--accent);font-weight:700}
 .steps article{background:rgba(255,255,255,.88);border-color:var(--line)}
 .steps p{color:var(--mut)}
 .steps h3{color:var(--ink)}
@@ -403,7 +390,6 @@ body::after{display:block;content:"";position:fixed;inset:0;z-index:-1;backgroun
 .dark>.in,.shop>.in,.faq>.in{width:min(1240px,calc(100% - 24px));background:rgba(255,253,247,.94);border:1px solid rgba(212,169,58,.6);border-radius:28px;padding:30px clamp(16px,3vw,36px);box-shadow:0 20px 50px rgba(20,14,4,.3);backdrop-filter:blur(6px)}
 .count,.sel label,.note,.dark .note2,.kick{text-shadow:none}
 .facts{background:rgba(255,253,247,.95)}
-.cat{background:#fff}
 .chip{background:#fff;border-color:#d9cba6}
 .search{border-color:#d9cba6}
 .item{border-color:#e6d9b8}
@@ -411,9 +397,61 @@ main.shop{padding-bottom:22px}
 footer{margin-top:22px}
 .cu{font-size:13px;color:var(--mut);font-weight:700}.minq{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold-ink);background:#f8e7b0;border-radius:999px;padding:2px 9px;margin-top:4px}
 .item .ph img{object-fit:contain;background:#fff}
+
+/* ====== Categorías: un dios para cada una ====== */
+.dios{display:block;overflow:visible}
+.olimpo .kick{justify-content:center;margin-bottom:2px}
+.olimpo h2{text-align:center;font-size:clamp(22px,3vw,32px)}
+.olimpo>.in{padding-top:22px;padding-bottom:20px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(4px,1.6vw,22px);margin-top:18px}
+.cat{flex:0 1 176px;border:0;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);border-radius:18px;line-height:1.25}
+.cat .dios{width:108px;height:108px;margin-bottom:10px;transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .35s;filter:drop-shadow(0 6px 10px rgba(60,45,15,.3));animation:d-flota 4.5s ease-in-out infinite}
+.cat:nth-child(2) .dios{animation-delay:-.9s}.cat:nth-child(3) .dios{animation-delay:-1.8s}.cat:nth-child(4) .dios{animation-delay:-2.700s}.cat:nth-child(5) .dios{animation-delay:-3.600s}
+.cat:hover .dios,.cat:focus-visible .dios{transform:scale(1.1);filter:drop-shadow(0 0 16px #ffd34a)}
+.cat:active .dios{transform:scale(.95)}
+.cat b{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:16px}
+.cat .dn{color:var(--accent);font-weight:700;font-size:14px;margin-top:3px}
+.cat .dn i{font-style:normal}
+.cat .dc{color:var(--mut);font-size:13px;margin-top:2px}
+.cat:hover b{color:var(--accent)}
+.d-halo{transform-origin:60px 62px;animation:d-gira 40s linear infinite}
+.cat:hover .d-halo{opacity:1}
+.d-a{transform-box:fill-box;transform-origin:center}
+.d-rayo{animation:d-rayo 3.200s infinite}
+.d-fuego{transform-origin:50% 100%;animation:d-fuego 1.100s ease-in-out infinite alternate}
+.d-rosa{animation:d-rosa 5s ease-in-out infinite}
+.d-arco{animation:d-arco 3.400s ease-in-out infinite}
+.d-ala{transform-origin:100% 100%;animation:d-ala 1.500s ease-in-out infinite}
+.d-ala2{transform-origin:0 100%;animation-name:d-ala2}
+@keyframes d-flota{50%{translate:0 -5px}}
+@keyframes d-gira{to{transform:rotate(360deg)}}
+@keyframes d-rayo{0%,78%,100%{filter:none;opacity:1}80%{opacity:.25}82%{opacity:1;filter:drop-shadow(0 0 6px #fff3b0)}85%{opacity:.4}88%{opacity:1;filter:drop-shadow(0 0 8px #ffe27a)}}
+@keyframes d-fuego{from{transform:scale(1,.92) skewX(-3deg)}to{transform:scale(.95,1.120) skewX(4deg)}}
+@keyframes d-rosa{50%{transform:rotate(40deg) scale(1.120)}}
+@keyframes d-arco{50%{transform:translateX(3px) rotate(3deg)}}
+@keyframes d-ala{50%{transform:rotate(12deg)}}
+@keyframes d-ala2{50%{transform:rotate(-12deg)}}
+.chip .dios{width:34px;height:34px;flex:none}
+.chip:has(.dios){display:inline-flex;align-items:center;gap:8px;padding-left:5px;height:46px}
+.chips{align-items:center}
+.chip .dios *{animation:none!important}
+@media(max-width:600px){.cat{flex-basis:30%}.cat .dios{width:86px;height:86px;margin-bottom:8px}.cat b{font-size:clamp(11.500px,3.500vw,14px)}.cat .dn i{display:none}}
+@media(prefers-reduced-motion:reduce){.dios,.dios *{animation:none!important}}
 </style>
 </head>
 <body>
+<!-- Colores de las ilustraciones de los dioses -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="dP" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e3cfa4"/></linearGradient>
+<linearGradient id="dT" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6d8b4"/></linearGradient>
+<linearGradient id="dB" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ead2"/><stop offset="1" stop-color="#c0a566"/></linearGradient>
+<linearGradient id="dV" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#d9b562"/></linearGradient>
+<linearGradient id="dC" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a35"/><stop offset="1" stop-color="#8f5717"/></linearGradient>
+<linearGradient id="dO" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a0"/><stop offset=".5" stop-color="#d4a437"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
+<radialGradient id="dF" cy=".4"><stop offset="0" stop-color="#7a5818"/><stop offset="1" stop-color="#1c1408"/></radialGradient>
+<clipPath id="dK"><path d="M0 0h120v62h-5a55 55 0 0 1-110 0H0Z"/></clipPath>
+<clipPath id="dM"><path d="M0 62h120v60H0Z"/></clipPath>
+</defs></svg>
 
 <div class="ticker" aria-label="Avisos"><div id="tick"></div></div>
 
@@ -467,13 +505,6 @@ footer{margin-top:22px}
   </div>
 </section>
 
-<section class="dark">
-  <div class="in pad">
-    <div class="head rv"><div><p class="kick">Lo que traemos</p><h2 class="disp">Explora por categoría</h2></div></div>
-    <div class="cats rv" id="cats"></div>
-  </div>
-</section>
-
 <main class="shop" id="catalogo">
   <div class="in pad">
     <p class="kick">Por mayor y al detalle</p>
@@ -511,6 +542,14 @@ footer{margin-top:22px}
     <p class="note">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
   </div>
 </main>
+
+<section class="dark olimpo" id="categorias" aria-labelledby="catsT">
+  <div class="in pad">
+    <p class="kick">Cada categoría tiene su dios</p>
+    <h2 class="disp" id="catsT">Explora por categoría</h2>
+    <div class="cats rv" id="cats"></div>
+  </div>
+</section>
 
 <section class="dark gain" id="ganancias">
   <div class="in pad">
@@ -827,6 +866,27 @@ const card = p => {
   return `<article class="item${p.agotado ? " out" : ""}"><button class="open" data-open="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}"><div class="ph">${foto(p)}${tag}</div><div class="tx"><span class="code">CÓDIGO ${esc(p.cod)}</span><h3>${esc(p.nombre)}</h3><div class="pr">${clp(p.precios[0][1])}${mn(p) > 1 ? '<small class="cu"> c/u</small>' : ""}</div>${mn(p) > 1 ? `<span class="minq">Mínimo ${mn(p)} u</span>` : ""}${t3 ? `<span class="my">Desde ${t3[0]}: <b>${clp(t3[1])}</b> c/u</span>` : `<span class="my">Precio único</span>`}${off > 0 ? `<span class="off">−${off}% por mayor</span>` : ""}</div></button>${p.agotado ? "" : `<button class="add" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} al pedido">+</button>`}</article>`;
 };
 
+/* ---------- Dioses de cada categoría (ilustraciones propias en SVG) ---------- */
+const PIEL = `<path d="M10 122C13 101 36 97 52 89V72h16v17c16 8 39 12 42 33Z" fill="url(#dP)"/><path d="M52 80c5 5 11 5 16 0v5c-5 6-11 6-16 0Z" fill="#a98f63" opacity=".45"/>`;
+const CARA = `<path d="M43.5 45C43 60 49 76 60 79.500 71 76 77 60 76.500 45 76 31 44 31 43.500 45Z" fill="url(#dP)"/><path d="M60 34c9 0 16.300 3 16.500 11C77 60 71 76 60 79.500Z" fill="#b89a66" opacity=".22"/>
+<g fill="none" stroke="#6b4a14" stroke-linecap="round" stroke-linejoin="round"><path d="M47.500 49.500c3-2.300 6.500-2.300 9-.6M72.500 49.500c-3-2.300-6.500-2.300-9-.6" stroke-width="1.700"/><path d="M61.800 51c.3 4 1 7.500 1.700 10-1 1.400-3.500 1.600-5 .8" stroke-width="1.200"/><path d="M49 54.500c2 1.700 5 1.700 7 0M71 54.500c-2 1.700-5 1.700-7 0" stroke-width="1.500"/></g>`;
+const BOCA = `<path d="M55 68c2-1.300 3.800-1.300 5-.5 1.200-.8 3-.8 5 .5-2.500 3.200-7.500 3.200-10 0Z" fill="#b0683e"/>`;
+const TOGA = `<path d="M10 122c2-14 14-19 27-23 9 9 25 15 44 1 15 4 27 8 29 22Z" fill="url(#dT)"/><g fill="none" stroke="#bda468" stroke-width="1.300" stroke-linecap="round"><path d="M35 101c11 11 29 16 47 1M29 104c13 13 37 17 60 1M22 108c18 12 46 15 74 1"/></g><circle cx="35" cy="101" r="4" fill="url(#dO)" stroke="#8a5f0e"/>`;
+const BARBA = `<path d="M43 52C40 66 42 84 50 91c3 3 6 6 10 8 4-2 7-5 10-8 8-7 10-25 7-39-3 7-6 10-9 11-5-3-11-3-16 0-3-1-6-4-9-11Z" fill="url(#dB)"/><g fill="none" stroke="#a48a55" stroke-width="1.300" stroke-linecap="round"><path d="M47 66c0 8 2 14 6 19M54 74c0 7 2 13 5 19M73 66c0 8-2 14-6 19M66 74c0 7-2 13-5 19"/></g><path d="M60 65c-5-3-11-1-13 4 5 2 10 1 13-2 3 3 8 4 13 2-2-5-8-7-13-4Z" fill="#fffaf0" stroke="#c9b27c" stroke-width=".8"/>`;
+const MELENA = `<path d="M60 22c-17 0-26 11-25 26-5 6-4 13-1 18-2 6 1 12 7 14l10-6V40h18v34l10 6c6-2 9-8 7-14 3-5 4-12-1-18 1-15-8-26-25-26Z" fill="url(#dB)"/><path d="M39 47c-3 6-2 11 1 15M41 66c-2 4-1 7 2 10M81 47c3 6 2 11-1 15M79 66c2 4 1 7-2 10" fill="none" stroke="#a48a55" stroke-width="1.300" stroke-linecap="round"/>`;
+const FLEQUILLO = `<path d="M43 47c0-7 3-10 8-11 4 2 7 2 9 0 2 2 5 2 9 0 5 1 8 4 8 11 4-14-4-23-17-23S39 33 43 47Z" fill="url(#dB)"/>`;
+const hoja = (x, y, r) => `<path d="M0 0C-3.500-4-3-9 0-12 3-9 3.500-4 0 0Z" transform="translate(${x} ${y}) rotate(${r})" fill="url(#dO)" stroke="#8a5f0e" stroke-width=".6"/>`;
+const LAUREL = [[40,45,-28],[41,38,-8],[45,32,12],[51,28,32],[57,26.500,55]].map(([x,y,r]) => hoja(x,y,r) + hoja(120-x,y,-r)).join("");
+const DIOSES = {
+  "Tecnología": { dios:"Zeus", lema:"Dios del rayo", svg:`${MELENA}${PIEL}${TOGA}${CARA}${FLEQUILLO}${BARBA}${LAUREL}<g class="d-a d-rayo"><path d="M104 40 84 77h11l-8 34 26-43h-12l11-28Z" fill="#ffe88f" stroke="#a86f0a" stroke-width="1.800" stroke-linejoin="round"/></g>` },
+  "Juguetes": { dios:"Artemisa", lema:"Protectora de los niños", svg:`<g class="d-a d-arco"><path d="M92 34c22 18 22 56 0 76" fill="none" stroke="url(#dO)" stroke-width="4" stroke-linecap="round"/><path d="M92 34v76" stroke="#fff3cf" stroke-width="1"/><path d="M78 72h32m0 0-6-4m6 4-6 4" stroke="#ffe88f" stroke-width="2.200" fill="none" stroke-linecap="round"/></g><circle cx="60" cy="20" r="10.500" fill="url(#dC)"/><path d="M53 18c4-4 10-4 14 0M53 23c4 4 10 4 14 0" fill="none" stroke="#7a4a12" stroke-width="1.200"/><path d="M60 26c-15 0-23 10-22 24 0 9 3 16 8 19V44h28v25c5-3 8-10 8-19 1-14-7-24-22-24Z" fill="url(#dC)"/>${PIEL}${TOGA}${CARA}<path d="M42 51c-1-12 7-19 18-19s19 7 18 19c-3-7-9-11-18-13-9 2-15 6-18 13Z" fill="url(#dC)"/><path d="M39 42c9-8 33-8 42 0" fill="none" stroke="url(#dO)" stroke-width="3"/><path class="d-luna" d="M51 25c0 13 18 13 18 0 3 10-2 16-9 16s-12-6-9-16Z" fill="#fff3cf" stroke="#a86f0a" stroke-width="1"/>${BOCA}` },
+  "Hogar y Navidad": { dios:"Hestia", lema:"Diosa del hogar", svg:`<path d="M60 17C38 17 31 35 33 55c1 17-5 32-15 46l22 12h40l22-12C92 87 86 72 87 55c2-20-5-38-27-38Z" fill="url(#dV)"/>${PIEL}${TOGA}<path d="M60 24c-14 0-20 9-19 23l3 10V44h32v13l3-10c1-14-5-23-19-23Z" fill="url(#dC)"/>${CARA}<path d="M43 51c0-10 6-16 17-19 11 3 17 9 17 19-4-7-9-11-17-14-8 3-13 7-17 14Z" fill="url(#dC)"/><path d="M36 60c-2-22 5-37 24-37s26 15 24 37c0 17 4 28 11 40 5-2 8-4 8-6-9-12-15-24-15-39 1-23-7-39-28-39S31 32 32 55c0 15-6 27-15 39 0 2 3 4 8 6 7-12 11-23 11-40Z" fill="url(#dV)" stroke="#c9a85a" stroke-width="1"/>${BOCA}<path d="M43 105h34c-2 8-8 12-17 12s-15-4-17-12Z" fill="url(#dO)" stroke="#8a5f0e"/><g class="d-a d-fuego"><path d="M60 80c9 9 13 14 11 20-1 4-5 6-11 6s-10-2-11-6c-1-4 2-7 4-11 1 2 2 3 4 3 1-4 0-8 3-12Z" fill="#ff9d2e" stroke="#c8600e"/><path d="M60 92c4 4 6 7 5 10-1 3-3 4-5 4s-5-1-5-4 3-5 5-10Z" fill="#ffe88f"/></g>` },
+  "Accesorios y cuidado": { dios:"Afrodita", lema:"Diosa de la belleza", svg:`<path d="M60 21c-19 0-28 13-26 30 1 9-7 13-7 23 0 9 6 11 4 19-1 6-5 9-3 14l24 6h16l24-6c2-5-2-8-3-14-2-8 4-10 4-19 0-10-8-14-7-23 2-17-7-30-26-30Z" fill="url(#dC)"/>${PIEL}<path d="M20 122c3-11 14-15 24-17 6 4 11 5 16 2 5 3 10 2 16-2 10 2 21 6 24 17Z" fill="url(#dT)"/><path d="M47 94c6 7 20 7 26 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray=".1 4" stroke-linecap="round"/>${CARA}<path d="M41 55c-2-16 7-24 19-24 12 0 21 8 19 24-2-9-8-15-14-18-7 7-19 7-24 18Z" fill="url(#dC)"/><path d="M41 55c-2 10-9 14-9 22s7 11 5 20c-1 5-4 8-3 11M79 55c2 10 9 14 9 22s-7 11-5 20c1 5 4 8 3 11M39 63c-1 7-4 10-3 16 1 5 5 8 4 14M81 63c1 7 4 10 3 16-1 5-5 8-4 14" fill="none" stroke="#7a4a12" stroke-width="1.400" stroke-linecap="round" opacity=".75"/><path d="M42 40c8-9 28-9 36 0" fill="none" stroke="url(#dO)" stroke-width="3"/><circle cx="60" cy="32.500" r="3.500" fill="#fff" stroke="#a86f0a"/>${BOCA}<g class="d-a d-rosa"><g transform="translate(83 42)"><g fill="#e4577f" stroke="#a82850" stroke-width=".8"><circle cy="-6" r="5.500"/><circle cx="6" cy="-1.500" r="5.500"/><circle cx="3.700" cy="5.300" r="5.500"/><circle cx="-3.700" cy="5.300" r="5.500"/><circle cx="-6" cy="-1.500" r="5.500"/></g><circle r="3.500" fill="#ffe88f"/></g></g>` },
+  "Promociones": { dios:"Hermes", lema:"Dios del comercio", svg:`<g class="d-a d-ala"><path d="M38 34C26 33 14 25 9 10c10 3 18 5 25 11 4 3 6 8 7 12Z" fill="#fffaf0" stroke="#b5852a" stroke-width="1.200"/><path d="M35 31C27 28 20 22 16 15M37 28c-5-3-9-7-12-11" fill="none" stroke="#b5852a" stroke-width="1.100"/></g><g class="d-a d-ala d-ala2"><path d="M82 34c12-1 24-9 29-24-10 3-18 5-25 11-4 3-6 8-7 12Z" fill="#fffaf0" stroke="#b5852a" stroke-width="1.200"/><path d="M85 31c8-3 15-9 19-16M83 28c5-3 9-7 12-11" fill="none" stroke="#b5852a" stroke-width="1.100"/></g><path d="M41 42c-3 8-2 15 2 21l5-3V42h24v18l5 3c4-6 5-13 2-21Z" fill="url(#dC)"/>${PIEL}${TOGA}${CARA}<path d="M43 50c1-5 3-8 6-9 3 3 6 3 9 0 4 3 8 3 11 0 4 1 7 4 8 9 2-8 0-13-3-14H46c-3 1-5 6-3 14Z" fill="url(#dC)"/><path d="M39 38c0-15 9-24 21-24s21 9 21 24Z" fill="url(#dO)" stroke="#8a5f0e"/><path d="M60 14v23" stroke="#8a5f0e" opacity=".5"/><path d="M31 39c8-5 50-5 58 0-8 5-50 5-58 0Z" fill="url(#dO)" stroke="#8a5f0e"/>${BOCA}<g fill="none" stroke-linecap="round"><path d="M99 58v58" stroke="#d4a437" stroke-width="3.500"/><path d="M99 106c-9-5-9-11 0-15s9-10 0-14c-7-3-8-8-4-11M99 106c9-5 9-11 0-15s-9-10 0-14c7-3 8-8 4-11" stroke="#ffe88f" stroke-width="2.200"/></g><circle cx="99" cy="57" r="4" fill="#ffe88f" stroke="#a86f0a"/>` },
+  "Proveedores": { dios:"Poseidón", lema:"Dios de los mares", svg:`${MELENA}${PIEL}${TOGA}${CARA}${FLEQUILLO}${BARBA}<path d="M40 38 37 18l10 8 4-13 9 10 9-10 4 13 10-8-3 20c-10-6-30-6-40 0Z" fill="url(#dO)" stroke="#8a5f0e" stroke-linejoin="round"/><g class="d-a d-arco" fill="none" stroke="#ffe88f" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M101 116V44M91 48v10c0 11 20 11 20 0V48"/></g>` }
+};
+const medalla = c => `<svg class="dios" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="55" fill="url(#dF)" stroke="url(#dO)" stroke-width="3.500"/><g class="d-halo" stroke="#d4a93a" stroke-width="1.500" opacity=".5">${Array.from({ length:18 }, (_, i) => `<path d="M60 22V11" transform="rotate(${i * 20} 60 62)"/>`).join("")}</g><g clip-path="url(#dK)">${(DIOSES[c] || DIOSES["Tecnología"]).svg}</g><circle cx="60" cy="62" r="55" fill="none" stroke="url(#dO)" stroke-width="3.500" clip-path="url(#dM)"/></svg>`;
+
 /* ---------- Portada ---------- */
 $("#tick").innerHTML = [...AVISOS, ...AVISOS].map(a => `<span>${esc(a)}</span>`).join("");
 
@@ -834,7 +894,8 @@ const ORDEN_CATS = ["Tecnología","Juguetes","Hogar y Navidad","Accesorios y cui
 const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])];
 $("#cats").innerHTML = CATS.map(c => {
   const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
-  return `<button class="cat" data-cat="${esc(c)}"><span class="med">${esc(c[0])}</span><b>${esc(c)}</b><small>${n} ${n === 1 ? "producto" : "productos"} · ver →</small></button>`;
+  const g = DIOSES[c];
+  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b>${g ? `<span class="dn">${g.dios}<i>, ${g.lema[0].toLowerCase() + g.lema.slice(1)}</i></span>` : ""}<span class="dc">${n} ${n === 1 ? "producto" : "productos"}</span></button>`;
 }).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
@@ -858,7 +919,7 @@ const reventa = p => p.reventa || Math.round(p.precios[p.precios.length - 1][1] 
 /* ---------- Catálogo ---------- */
 const COLS = ["Todos", ...CATS];
 function chips(){
-  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${esc(c)}</button>`).join("");
+  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${c === "Todos" ? "" : medalla(c)}${esc(c)}</button>`).join("");
 }
 function grid(){
   const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -994,7 +1055,8 @@ const onProducts = e => {
 };
 $("#grid").addEventListener("click", onProducts);
 const railStep = d => { const r = $("#rail"); r.scrollBy({ left: d * Math.max(240, r.clientWidth * .8), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView(); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView({ behavior:"instant" });
+  const r = $("#chips"), on = r.querySelector("[aria-pressed=true]"); r.scrollLeft = on.offsetLeft - r.offsetLeft - 16; });
 $("#q").addEventListener("input", e => { state.q = e.target.value; grid(); });
 $("#fPrice").addEventListener("change", e => { state.price = e.target.value; grid(); });
 $("#fSort").addEventListener("change", e => { state.sort = e.target.value; grid(); });
