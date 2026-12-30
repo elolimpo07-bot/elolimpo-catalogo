@@ -425,11 +425,9 @@ footer{margin-top:22px}
 @keyframes d-aura{0%,100%{opacity:.25}50%{opacity:.9}}
 @keyframes d-zoom{to{transform:scale(1.120)}}
 @keyframes d-rayo{0%,70%,100%{opacity:0}72%{opacity:1}75%{opacity:.2}78%{opacity:1}84%{opacity:.1}87%{opacity:.8}92%{opacity:0}}
-.chip .dios{width:38px;height:38px;flex:none}
-.chip:has(.dios){display:inline-flex;align-items:center;gap:8px;padding-left:5px;height:46px}
-.chips{align-items:center}
-.chip .dios *,.chip .dios::before,.chip .dios::after{animation:none!important}
-.chip .dios::after,.chip .dm svg{display:none}
+.chip:has(.fig){display:inline-flex;align-items:center;gap:8px;padding-left:15px}
+.fig{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.chip[aria-pressed=true] .fig{stroke:var(--gold-hi)}
 @media(max-width:600px){.cat{flex-basis:30%}.cat .dios{width:104px;height:104px;margin-bottom:8px}.cat b{font-size:clamp(11.500px,3.500vw,14px)}.cat .dn i{display:none}}
 @media(prefers-reduced-motion:reduce){.dios,.dios *,.dios::before,.dios::after{animation:none!important}.dm svg{display:none}}
 </style>
@@ -861,6 +859,17 @@ const DIOSES = {
 const RAYO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M78 2 66 22l9 5-16 20 7 5-13 17M75 27l12 8-3 13M14 8l9 17-7 8 10 18-5 9"/></svg>';
 const medalla = c => { const g = DIOSES[c]; return g ? `<span class="dios" style="--a:${g.aura}"><span class="dm"><img src="dioses/${g.img}.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">${g.img === "zeus" ? RAYO : ""}</span></span>` : ""; };
 
+/* Figura de línea de cada categoría, para los botones sobre los productos */
+const FIGURAS = {
+  "Tecnología": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.500" width="4" height="7" rx="1.500"/><rect x="17" y="13.500" width="4" height="7" rx="1.500"/>',
+  "Juguetes": '<path d="M9 4.500a3 3 0 0 1 6 0c0 .6-.2 1-.4 1.500H20v5.400c-.5-.2-.9-.4-1.500-.4a2.500 2.500 0 0 0 0 5c.6 0 1-.2 1.500-.4V21H4V6h5.400C9.200 5.500 9 5.100 9 4.500Z"/>',
+  "Hogar y Navidad": '<path d="M3 11.500 12 4l9 7.500"/><path d="M5.500 9.500V20h13V9.500"/><path d="M10 20v-5.500h4V20"/>',
+  "Accesorios y cuidado": '<path d="M7 4h10l4 5-9 11L3 9l4-5Z"/><path d="M3 9h18M9.500 9 12 20l2.500-11L12 4 9.500 9Z"/>',
+  "Promociones": '<path d="M3.500 12.500V4h8.500l8.500 8.500-8 8-9-8Z"/><circle cx="8" cy="8.300" r="1.400"/>',
+  "Proveedores": '<path d="M12 3 20.500 7.500v9L12 21l-8.500-4.500v-9L12 3Z"/><path d="M3.500 7.500 12 12l8.500-4.500M12 12v9"/>'
+};
+const figura = c => FIGURAS[c] ? `<svg class="fig" viewBox="0 0 24 24" aria-hidden="true">${FIGURAS[c]}</svg>` : "";
+
 /* ---------- Portada ---------- */
 $("#tick").innerHTML = [...AVISOS, ...AVISOS].map(a => `<span>${esc(a)}</span>`).join("");
 
@@ -893,7 +902,7 @@ const reventa = p => p.reventa || Math.round(p.precios[p.precios.length - 1][1] 
 /* ---------- Catálogo ---------- */
 const COLS = ["Todos", ...CATS];
 function chips(){
-  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${c === "Todos" ? "" : medalla(c)}${esc(c)}</button>`).join("");
+  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${figura(c)}${esc(c)}</button>`).join("");
 }
 function grid(){
   const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
