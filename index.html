@@ -869,7 +869,7 @@ const DIOSES = {
   "Hogar y Navidad": { dios:"Hestia", lema:"guardiana del hogar", img:"hestia", aura:"#ff8a2a" },
   "Accesorios y cuidado": { dios:"Afrodita", lema:"belleza guerrera", img:"afrodita", aura:"#ff6f91" },
   "Promociones": { dios:"Hermes", lema:"dios del comercio", img:"hermes", aura:"#ffd34a" },
-  "Proveedores": { dios:"Poseidón", lema:"dios de los mares", img:"poseidon", aura:"#35d6c4" }
+  "Proveedores": { dios:"Hades", lema:"rey del inframundo", img:"hades", aura:"#a45cff" }
 };
 const RAYO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M78 2 66 22l9 5-16 20 7 5-13 17M75 27l12 8-3 13M14 8l9 17-7 8 10 18-5 9"/></svg>';
 const medalla = c => { const g = DIOSES[c]; return g ? `<span class="dios" style="--a:${g.aura}"><span class="dm"><img src="dioses/${g.img}.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">${g.img === "zeus" ? RAYO : ""}</span></span>` : ""; };
