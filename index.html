@@ -395,6 +395,9 @@ body::after{display:block;content:"";position:fixed;inset:0;z-index:-1;backgroun
 .item{border-color:#e6d9b8}
 main.shop{padding-bottom:22px}
 footer{margin-top:22px}
+.phead{display:flex;align-items:center;gap:18px}.phead .dios{width:104px;height:104px;isolation:isolate}.phead h2{font-size:clamp(27px,6vw,56px)!important}
+.soon{text-align:center;padding:26px 16px 10px}.soon b{font-size:clamp(24px,4vw,36px);color:var(--accent)}.soon p{max-width:44ch;margin:8px auto 18px;color:var(--mut)}
+@media(max-width:600px){.phead{gap:12px}.phead .dios{width:78px;height:78px}}
 .tallas{display:flex;flex-wrap:wrap;gap:8px}.tallas button{min-width:52px;height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}.tallas button[aria-pressed=true]{border-color:var(--gold);background:#fdf6e0}.tallas button:disabled{opacity:.4;cursor:not-allowed}.tnote{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .cu{font-size:13px;color:var(--mut);font-weight:700}.minq{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold-ink);background:#f8e7b0;border-radius:999px;padding:2px 9px;margin-top:4px}
 .item .ph img{object-fit:contain;background:#fff}
@@ -444,7 +447,7 @@ footer{margin-top:22px}
       <span><small>IMPORTADORA</small><b>El Olimpo</b></span>
     </a>
     <nav aria-label="Secciones">
-      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#proveedores" id="navProv" hidden>Proveedores</a><a href="#ganancias">Gana revendiendo</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a>
+      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#proveedores" id="navProv">Proveedores</a><a href="#ganancias">Gana revendiendo</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Preguntas</a>
     </nav>
     <button class="pill" id="cartBtn" aria-label="Ver mi pedido">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
@@ -533,14 +536,14 @@ footer{margin-top:22px}
   </div>
 </section>
 
-<!-- Proveedores: aparece sola cuando hay productos con col "Proveedores" -->
-<section class="shop" id="proveedores" hidden>
+<!-- Proveedores: muestra "Próximamente" mientras no haya productos con col "Proveedores" -->
+<section class="shop" id="proveedores">
   <div class="in pad">
-    <p class="kick">Selección especial</p>
-    <h2 class="disp">Proveedores</h2>
+    <div class="phead"><span id="provDios"></span><div><p class="kick">Selección especial</p><h2 class="disp">Proveedores</h2></div></div>
     <div class="tools"><p class="count" id="provCount"></p></div>
     <div class="grid" id="provGrid"></div>
-    <p class="note">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
+    <div class="soon" id="provSoon" hidden><b class="disp">Próximamente</b><p>Estamos preparando esta sección. Escríbenos y te avisamos cuando lleguen los primeros productos.</p><a class="btn g" href="https://wa.me/56961184115?text=%C2%A1Hola!%20Quiero%20que%20me%20avisen%20cuando%20lleguen%20los%20productos%20de%20Proveedores." target="_blank" rel="noopener">Avísenme por WhatsApp</a></div>
+    <p class="note" id="provNote">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
   </div>
 </section>
 
@@ -887,12 +890,11 @@ $("#tick").innerHTML = [...AVISOS, ...AVISOS].map(a => `<span>${esc(a)}</span>`)
 
 const ORDEN_CATS = ["Tecnología","Juguetes","Hogar y Navidad","Accesorios y cuidado","Promociones"];
 const PROV = "Proveedores";
-const hayProv = PRODUCTOS.some(p => p.col === PROV && !p.oculto);
 const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])].filter(c => c !== PROV);
-$("#cats").innerHTML = [...CATS, ...(hayProv ? [PROV] : [])].map(c => {
+$("#cats").innerHTML = [...CATS, PROV].map(c => {
   const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
   const g = DIOSES[c];
-  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b>${g ? `<span class="dn">${g.dios}<i>, ${g.lema}</i></span>` : ""}<span class="dc">${n} ${n === 1 ? "producto" : "productos"}</span></button>`;
+  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b>${g ? `<span class="dn">${g.dios}<i>, ${g.lema}</i></span>` : ""}<span class="dc">${n ? `${n} ${n === 1 ? "producto" : "productos"}` : "Próximamente"}</span></button>`;
 }).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
@@ -916,7 +918,7 @@ const reventa = p => p.reventa || Math.round(p.precios[p.precios.length - 1][1] 
 /* ---------- Catálogo ---------- */
 const COLS = ["Todos", ...CATS];
 function chips(){
-  $("#chips").innerHTML = COLS.map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${figura(c)}${esc(c)}</button>`).join("");
+  $("#chips").innerHTML = [...COLS, PROV].map(c => `<button class="chip" data-col="${esc(c)}" aria-pressed="${c === state.col}">${figura(c)}${esc(c)}</button>`).join("");
 }
 function grid(){
   const sinTilde = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -937,7 +939,8 @@ function grid(){
 /* ---------- Proveedores ---------- */
 function provs(){
   const vis = PRODUCTOS.filter(p => p.col === PROV && !p.oculto).sort((a, b) => (!!a.agotado - !!b.agotado) || (b.n || 0) - (a.n || 0));
-  $("#proveedores").hidden = $("#navProv").hidden = !vis.length;
+  $("#provDios").innerHTML = medalla(PROV);
+  $("#provSoon").hidden = !!vis.length; $("#provNote").hidden = $("#provCount").hidden = $("#provGrid").hidden = !vis.length;
   $("#provCount").innerHTML = `<b>${vis.length}</b> ${vis.length === 1 ? "producto" : "productos"}`;
   $("#provGrid").innerHTML = vis.map(card).join("");
 }
@@ -1070,7 +1073,7 @@ $("#cats").addEventListener("click", e => { const b = e.target.closest("[data-ca
 $("#q").addEventListener("input", e => { state.q = e.target.value; grid(); });
 $("#fPrice").addEventListener("change", e => { state.price = e.target.value; grid(); });
 $("#fSort").addEventListener("change", e => { state.sort = e.target.value; grid(); });
-$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-col]"); if (!b) return; state.col = b.dataset.col; chips(); grid(); });
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-col]"); if (!b) return; if (b.dataset.col === PROV) return $("#proveedores").scrollIntoView(); state.col = b.dataset.col; chips(); grid(); });
 $("#pQty").addEventListener("input", paintP);
 $("#pMinus").addEventListener("click", () => { $("#pQty").value = Math.max(mn(cur), (parseInt($("#pQty").value) || 1) - 1); paintP(); });
 $("#pPlus").addEventListener("click", () => { $("#pQty").value = Math.min(999, (parseInt($("#pQty").value) || 0) + 1); paintP(); });
