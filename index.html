@@ -528,7 +528,7 @@ footer{margin-top:22px}
 
 <section class="dark olimpo" id="categorias" aria-labelledby="catsT">
   <div class="in pad">
-    <p class="kick">Cada categoría tiene su dios</p>
+    <p class="kick">Lo que traemos</p>
     <h2 class="disp" id="catsT">Explora por categoría</h2>
     <div class="cats rv" id="cats"></div>
   </div>
@@ -861,6 +861,7 @@ const card = p => {
 };
 
 /* ---------- Dioses de cada categoría (retratos originales en dioses/) ---------- */
+/* Los nombres no se muestran al cliente: Zeus pidió dejar solo la categoría */
 const DIOSES = {
   "Tecnología": { dios:"Zeus", lema:"dios del rayo", img:"zeus", aura:"#4fc3ff" },
   "Juguetes": { dios:"Artemisa", lema:"la cazadora", img:"artemisa", aura:"#b9d4ff" },
@@ -891,7 +892,6 @@ const PROV = "Proveedores";
 const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])].filter(c => c !== PROV);
 $("#cats").innerHTML = [...CATS, PROV].map(c => {
   const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
-  const g = DIOSES[c];
   return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b><span class="dc">${n ? `${n} ${n === 1 ? "producto" : "productos"}` : "Próximamente"}</span></button>`;
 }).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
