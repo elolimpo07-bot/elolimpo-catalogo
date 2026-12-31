@@ -416,8 +416,6 @@ footer{margin-top:22px}
 .cat:hover .dios,.cat:focus-visible .dios{transform:scale(1.12)}
 .cat:active .dios{transform:scale(.95)}
 .cat b{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:16px}
-.cat .dn{color:var(--accent);font-weight:700;font-size:14px;margin-top:3px}
-.cat .dn i{font-style:normal}
 .cat .dc{color:var(--mut);font-size:13px;margin-top:2px}
 .cat:hover b{color:var(--accent)}
 @keyframes d-flota{50%{translate:0 -5px}}
@@ -428,7 +426,7 @@ footer{margin-top:22px}
 .chip:has(.fig){display:inline-flex;align-items:center;gap:8px;padding-left:15px}
 .fig{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 .chip[aria-pressed=true] .fig{stroke:var(--gold-hi)}
-@media(max-width:600px){.cat{flex-basis:30%}.cat .dios{width:104px;height:104px;margin-bottom:8px}.cat b{font-size:clamp(11.500px,3.500vw,14px)}.cat .dn i{display:none}}
+@media(max-width:600px){.cat{flex-basis:30%}.cat .dios{width:104px;height:104px;margin-bottom:8px}.cat b{font-size:clamp(11.500px,3.500vw,14px)}}
 @media(prefers-reduced-motion:reduce){.dios,.dios *,.dios::before,.dios::after{animation:none!important}.dm svg{display:none}}
 </style>
 </head>
@@ -526,7 +524,7 @@ footer{margin-top:22px}
 
 <section class="dark olimpo" id="categorias" aria-labelledby="catsT">
   <div class="in pad">
-    <p class="kick">Cada categoría tiene su dios</p>
+    <p class="kick">Lo que traemos</p>
     <h2 class="disp" id="catsT">Explora por categoría</h2>
     <div class="cats rv" id="cats"></div>
   </div>
@@ -839,6 +837,7 @@ const card = p => {
 };
 
 /* ---------- Dioses de cada categoría (retratos originales en dioses/) ---------- */
+/* Los nombres no se muestran al cliente: Zeus pidió dejar solo la categoría */
 const DIOSES = {
   "Tecnología": { dios:"Zeus", lema:"dios del rayo", img:"zeus", aura:"#4fc3ff" },
   "Juguetes": { dios:"Artemisa", lema:"la cazadora", img:"artemisa", aura:"#b9d4ff" },
@@ -868,8 +867,7 @@ const ORDEN_CATS = ["Tecnología","Juguetes","Hogar y Navidad","Accesorios y cui
 const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])];
 $("#cats").innerHTML = CATS.map(c => {
   const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
-  const g = DIOSES[c];
-  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b>${g ? `<span class="dn">${g.dios}<i>, ${g.lema}</i></span>` : ""}<span class="dc">${n} ${n === 1 ? "producto" : "productos"}</span></button>`;
+  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b><span class="dc">${n} ${n === 1 ? "producto" : "productos"}</span></button>`;
 }).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
