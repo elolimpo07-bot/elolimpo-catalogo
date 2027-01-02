@@ -164,8 +164,7 @@ nav a:hover{background:var(--soft);color:var(--ink)}
 .search:focus-within{border-color:var(--gold)}
 .search svg{width:20px;height:20px;color:var(--accent);flex:none}
 .search input{flex:1;border:0;background:none;font-size:16px;height:100%;outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 4px}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 18px;height:42px;font-size:15px;font-weight:700;color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--navy);color:var(--gold-hi);border-color:var(--gold)}
 .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 14px}
@@ -402,36 +401,11 @@ footer{margin-top:22px}
 .cu{font-size:13px;color:var(--mut);font-weight:700}.minq{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold-ink);background:#f8e7b0;border-radius:999px;padding:2px 9px;margin-top:4px}
 .item .ph img{object-fit:contain;background:#fff}
 
-/* ====== Categorías: un dios para cada una ====== */
-.dios{display:block;position:relative;border-radius:50%;flex:none}
-.dios::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff3c4,#b57a28,#6f4513,#eebf5e,#8a5a1c,#fff3c4,#a86f1f,#5f3a10,#eebf5e,#fff3c4);animation:d-gira 9s linear infinite}
-.dios::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 20px 3px var(--a);animation:d-aura 3s ease-in-out infinite;z-index:-1}
-.dm{position:absolute;inset:4%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.500px #2a1a06}
-.dm::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 12px 3px rgba(20,10,0,.65)}
-.dm img{width:100%;height:100%;object-fit:cover;animation:d-zoom 9s ease-in-out infinite alternate}
-.dm svg{position:absolute;inset:0;fill:none;stroke:#e6f8ff;stroke-width:1.800;stroke-linejoin:round;filter:drop-shadow(0 0 3px #4fc3ff) drop-shadow(0 0 6px #4fc3ff);animation:d-rayo 3.200s infinite}
-.olimpo .kick{justify-content:center;margin-bottom:2px}
-.olimpo h2{text-align:center;font-size:clamp(22px,3vw,32px)}
-.olimpo>.in{padding-top:22px;padding-bottom:20px}
-.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(4px,1.6vw,22px);margin-top:18px}
-.cat{flex:0 1 176px;border:0;background:none;padding:4px 2px;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);border-radius:18px;line-height:1.25}
-.cat .dios{width:132px;height:132px;margin-bottom:10px;isolation:isolate;transition:transform .35s cubic-bezier(.3,1.6,.5,1);animation:d-flota 4.5s ease-in-out infinite}
-.cat:nth-child(2) .dios{animation-delay:-.9s}.cat:nth-child(3) .dios{animation-delay:-1.8s}.cat:nth-child(4) .dios{animation-delay:-2.700s}.cat:nth-child(5) .dios{animation-delay:-3.600s}
-.cat:hover .dios,.cat:focus-visible .dios{transform:scale(1.12)}
-.cat:active .dios{transform:scale(.95)}
-.cat b{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:16px}
-.cat .dc{color:var(--mut);font-size:13px;margin-top:2px}
-.cat:hover b{color:var(--accent)}
-@keyframes d-flota{50%{translate:0 -5px}}
-@keyframes d-gira{to{transform:rotate(360deg)}}
-@keyframes d-aura{0%,100%{opacity:.25}50%{opacity:.9}}
-@keyframes d-zoom{to{transform:scale(1.120)}}
-@keyframes d-rayo{0%,70%,100%{opacity:0}72%{opacity:1}75%{opacity:.2}78%{opacity:1}84%{opacity:.1}87%{opacity:.8}92%{opacity:0}}
+/* ====== Botones de categoría ====== */
 .chip:has(.fig){display:inline-flex;align-items:center;gap:8px;padding-left:15px}
 .fig{width:21px;height:21px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 .chip[aria-pressed=true] .fig{stroke:var(--gold-hi)}
-@media(max-width:600px){.cat{flex-basis:30%}.cat .dios{width:104px;height:104px;margin-bottom:8px}.cat b{font-size:clamp(11.500px,3.500vw,14px)}}
-@media(prefers-reduced-motion:reduce){.dios,.dios *,.dios::before,.dios::after{animation:none!important}.dm svg{display:none}}
+@media(max-width:600px){.chip{padding:0 14px;font-size:14px}.chip:has(.fig){gap:6px;padding-left:11px}}
 </style>
 </head>
 <body>
@@ -525,14 +499,6 @@ footer{margin-top:22px}
     <p class="note">Precios sujetos a stock. Confirma disponibilidad con tu asesor por WhatsApp.</p>
   </div>
 </main>
-
-<section class="dark olimpo" id="categorias" aria-labelledby="catsT">
-  <div class="in pad">
-    <p class="kick">Lo que traemos</p>
-    <h2 class="disp" id="catsT">Explora por categoría</h2>
-    <div class="cats rv" id="cats"></div>
-  </div>
-</section>
 
 <section class="dark gain" id="ganancias">
   <div class="in pad">
@@ -842,19 +808,6 @@ const card = p => {
   return `<article class="item${p.agotado ? " out" : ""}"><button class="open" data-open="${esc(p.id)}" aria-label="Ver ${esc(p.nombre)}"><div class="ph">${foto(p)}${tag}</div><div class="tx"><span class="code">CÓDIGO ${esc(p.cod)}</span><h3>${esc(p.nombre)}</h3><div class="pr">${clp(p.precios[0][1])}${mn(p) > 1 ? '<small class="cu"> c/u</small>' : ""}</div>${mn(p) > 1 ? `<span class="minq">Mínimo ${mn(p)} u</span>` : ""}${t3 ? `<span class="my">Desde ${t3[0]}: <b>${clp(t3[1])}</b> c/u</span>` : `<span class="my">Precio único</span>`}${off > 0 ? `<span class="off">−${off}% por mayor</span>` : ""}</div></button>${p.agotado ? "" : `<button class="add" data-add="${esc(p.id)}" aria-label="Agregar ${esc(p.nombre)} al pedido">+</button>`}</article>`;
 };
 
-/* ---------- Dioses de cada categoría (retratos originales en dioses/) ---------- */
-/* Los nombres no se muestran al cliente: Zeus pidió dejar solo la categoría */
-const DIOSES = {
-  "Tecnología": { dios:"Zeus", lema:"dios del rayo", img:"zeus", aura:"#4fc3ff" },
-  "Juguetes": { dios:"Artemisa", lema:"la cazadora", img:"artemisa", aura:"#b9d4ff" },
-  "Hogar y Navidad": { dios:"Hestia", lema:"guardiana del hogar", img:"hestia", aura:"#ff8a2a" },
-  "Accesorios y cuidado": { dios:"Afrodita", lema:"belleza guerrera", img:"afrodita", aura:"#ff6f91" },
-  "Promociones": { dios:"Hermes", lema:"dios del comercio", img:"hermes", aura:"#ffd34a" },
-  "Proveedores": { dios:"Poseidón", lema:"dios de los mares", img:"poseidon", aura:"#35d6c4" }
-};
-const RAYO = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M78 2 66 22l9 5-16 20 7 5-13 17M75 27l12 8-3 13M14 8l9 17-7 8 10 18-5 9"/></svg>';
-const medalla = c => { const g = DIOSES[c]; return g ? `<span class="dios" style="--a:${g.aura}"><span class="dm"><img src="dioses/${g.img}.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">${g.img === "zeus" ? RAYO : ""}</span></span>` : ""; };
-
 /* Figura de línea de cada categoría, para los botones sobre los productos */
 const FIGURAS = {
   "Tecnología": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.500" width="4" height="7" rx="1.500"/><rect x="17" y="13.500" width="4" height="7" rx="1.500"/>',
@@ -871,10 +824,6 @@ $("#tick").innerHTML = [...AVISOS, ...AVISOS].map(a => `<span>${esc(a)}</span>`)
 
 const ORDEN_CATS = ["Tecnología","Juguetes","Hogar y Navidad","Accesorios y cuidado","Promociones"];
 const CATS = [...new Set([...ORDEN_CATS.filter(c => PRODUCTOS.some(p => p.col === c)), ...PRODUCTOS.map(p => p.col)])];
-$("#cats").innerHTML = CATS.map(c => {
-  const n = PRODUCTOS.filter(p => p.col === c && !p.oculto).length;
-  return `<button class="cat" data-cat="${esc(c)}">${medalla(c)}<b>${esc(c)}</b><span class="dc">${n} ${n === 1 ? "producto" : "productos"}</span></button>`;
-}).join("");
 $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 
 /* ---------- Ejemplo de ahorro ---------- */
@@ -1068,8 +1017,6 @@ const onProducts = e => {
 };
 $("#grid").addEventListener("click", onProducts);
 const railStep = d => { const r = $("#rail"); r.scrollBy({ left: d * Math.max(240, r.clientWidth * .8), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); };
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; state.col = b.dataset.cat; chips(); grid(); $("#catalogo").scrollIntoView({ behavior:"instant" });
-  const r = $("#chips"), on = r.querySelector("[aria-pressed=true]"); r.scrollLeft = on.offsetLeft - r.offsetLeft - 16; });
 $("#q").addEventListener("input", e => { state.q = e.target.value; grid(); });
 $("#fPrice").addEventListener("change", e => { state.price = e.target.value; grid(); });
 $("#fSort").addEventListener("change", e => { state.sort = e.target.value; grid(); });
