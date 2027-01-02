@@ -384,7 +384,7 @@ body::before,body::after{display:none}
 .rs-r b{color:var(--gold-hi)}
 .rs-b{min-height:46px;padding:0 24px;border-radius:23px;border:1px solid var(--gold);background:transparent;color:var(--gold-hi);font:inherit;font-weight:800;cursor:pointer}
 @media(max-width:860px){.rs-x{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.resell{padding:22px 16px}.rs-k{flex-wrap:nowrap}.rs-k button{flex:1;padding:0 6px;font-size:14px}.rs-m{margin-right:12px}.rs-m.tu{margin-left:12px}.rs-n{display:grid;grid-template-columns:1fr auto 1fr;width:100%}.rs-n>span:nth-of-type(2){display:none}.rs-n .win{grid-column:1/-1}.rs-b{width:100%}}
+@media(max-width:600px){.resell{padding:22px 16px}.rs-k{display:grid;grid-template-columns:1fr 1fr}.rs-k button{padding:0 6px}.rs-m{margin-right:12px}.rs-m.tu{margin-left:12px}.rs-n{display:grid;grid-template-columns:1fr auto 1fr;width:100%}.rs-n>span:nth-of-type(2){display:none}.rs-n .win{grid-column:1/-1}.rs-b{width:100%}}
 .biz{margin-top:10px;font-size:15px;background:#e9f7ee;color:#1f5f38;border-radius:10px;padding:8px 12px}
 .steps article{background:rgba(255,255,255,.88);border-color:var(--line)}
 .steps p{color:var(--mut)}
@@ -909,25 +909,26 @@ $("#faq").innerHTML = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary>
 
 /* ---------- Ganancia por reventa ---------- */
 const reventa = p => p.reventa || Math.round(p.precios[p.precios.length - 1][1] * 2 / 500) * 500;
-/* Necesidades que se ven en grupos de vecinos, cada una con un producto real del catálogo.
+/* Necesidades que la gente publica en Facebook, cada una con un producto real del catálogo.
    Los precios salen solos del producto; si está agotado u oculto, el caso no se muestra. */
 const CASOS = [
-  { id:"cargador-tipo-c-adaptador-cable", q:10, tab:"Cargadores", pide:"Se me echó a perder el cargador del celular. ¿Alguien sabe dónde venden uno por aquí cerca?", vende:"cargadores tipo C nuevos, con cable incluido", varios:"cargadores" },
+  { id:"cargador-tipo-c-adaptador-cable", q:10, tab:"Cargadores", pide:"Se me echó a perder el cargador del celular. ¿Alguien sabe dónde venden uno bueno?", vende:"cargadores tipo C nuevos, con cable incluido", varios:"cargadores" },
   { id:"audifono-m10", q:10, tab:"Audífonos", pide:"Busco audífonos inalámbricos para regalo, buenos y que no salgan tan caros. ¿Datos?", vende:"audífonos inalámbricos M10 nuevos, en su caja", varios:"audífonos" },
-  { id:"linterna-caja-verde", q:10, tab:"Linternas", pide:"Otra vez se cortó la luz en la cuadra. ¿Alguien tiene el dato de una buena linterna?", vende:"linternas metálicas nuevas, con estuche", varios:"linternas" }
+  { id:"linterna-caja-verde", q:10, tab:"Linternas", pide:"Otra vez se cortó la luz. ¿Alguien tiene el dato de una buena linterna?", vende:"linternas metálicas nuevas, con estuche", varios:"linternas" },
+  { id:"ventilador-industrial-de-pie-18", q:12, tab:"Ventiladores", pide:"Con este calor no se puede trabajar. ¿Dónde venden un ventilador grande y potente?", vende:"ventiladores industriales de pie de 18 pulgadas, nuevos", varios:"ventiladores" }
 ].filter(c => byId[c.id] && !byId[c.id].agotado && !byId[c.id].oculto);
 if (CASOS.length) {
   const caso = c => {
     const p = byId[c.id], u = unit(p, c.q), rv = reventa(p), inv = u * c.q, tot = rv * c.q, rec = Math.ceil(inv / rv);
-    return `<div class="rs-g"><div class="rs-gh">Grupo de vecinos</div>
-      <div class="rs-m"><b>Vecino del sector</b><p>${esc(c.pide)}</p></div>
-      <div class="rs-m tu"><img src="${esc(p.img)}" alt="${esc(p.nombre)}" width="76" height="76" loading="lazy"><div><b>Tú respondes</b><p>Hola, tengo ${esc(c.vende)}, a ${clp(rv)}. Entrego aquí mismo en el barrio.</p></div></div></div>
+    return `<div class="rs-g"><div class="rs-gh">Publicación en Facebook</div>
+      <div class="rs-m"><b>Alguien pregunta</b><p>${esc(c.pide)}</p></div>
+      <div class="rs-m tu"><img src="${esc(p.img)}" alt="${esc(p.nombre)}" width="76" height="76" loading="lazy"><div><b>Tú respondes</b><p>Hola, tengo ${esc(c.vende)}, a ${clp(rv)}. ¿Coordinamos la entrega?</p></div></div></div>
     <div class="rs-c"><p class="rs-d">Compras ${c.q} ${esc(c.varios)} a ${clp(u)} c/u y revendes a ${clp(rv)} c/u.</p>
       <div class="rs-n"><div><small>Inviertes</small><b>${clp(inv)}</b></div><span>→</span><div><small>Vendes</small><b>${clp(tot)}</b></div><span>=</span><div class="win"><small>Tu ganancia</small><b>+${clp(tot - inv)}</b></div></div>
       <div class="rs-r"><div class="rs-v" aria-hidden="true">${Array.from({ length:c.q }, (_, i) => `<i${i < rec ? "" : ' class="g"'}></i>`).join("")}</div><p>Con ${rec} ventas recuperas lo invertido. <b>Desde ahí, todo es ganancia.</b></p></div>
       <button class="rs-b" data-open="${esc(p.id)}">Ver este producto</button></div>`;
   };
-  $("#resell").innerHTML = `<div class="rs-t"><span class="kick">Para emprendedores</span><h3 class="disp">Tu barrio ya está pidiendo. Véndele tú.</h3><p>Entra a los grupos de vecinos en Facebook y busca «necesito», «busco» o «dónde venden». Cada mensaje puede ser una venta que casi nadie ve: compra aquí por mayor, responde y quédate con el margen.</p></div>
+  $("#resell").innerHTML = `<div class="rs-t"><span class="kick">Para emprendedores</span><h3 class="disp">La gente ya está pidiendo. Véndele tú.</h3><p>Entra a Facebook y busca «necesito», «busco» o «dónde venden» en publicaciones, grupos y Marketplace. Cada mensaje puede ser una venta que casi nadie ve: compra aquí por mayor, responde y quédate con el margen.</p></div>
   <div class="rs-k" role="group" aria-label="Elige una necesidad">${CASOS.map((c, i) => `<button data-caso="${i}" aria-pressed="${!i}">${esc(c.tab)}</button>`).join("")}</div>
   <div class="rs-x" id="rsCaso" aria-live="polite">${caso(CASOS[0])}</div>
   <p class="rs-f">Conversación de ejemplo, con precio de reventa sugerido. Tu ganancia final depende de tu precio de venta y del envío.</p>`;
